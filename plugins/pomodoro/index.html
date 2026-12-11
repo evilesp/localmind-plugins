@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Pomodoro</title>
+<style>
+  body { display:flex; align-items:center; justify-content:center; height:100vh; }
+  .box { text-align:center; width:340px; }
+  .ring { position:relative; width:260px; height:260px; margin:0 auto 22px; }
+  svg { transform: rotate(-90deg); }
+  .time { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .time b { font-size:54px; font-weight:600; font-variant-numeric:tabular-nums; letter-spacing:-1px; }
+  .time span { color:var(--lm-muted); font-size:13px; margin-top:2px; }
+  .row { display:flex; gap:10px; justify-content:center; margin-bottom:16px; }
+  button { background:var(--lm-card); border:1px solid var(--lm-line); border-radius:12px; padding:9px 18px; cursor:pointer; }
+  button.primary { background:var(--lm-accent); color:#fff; border-color:transparent; font-weight:600; }
+  .modes button.on { outline:2px solid var(--lm-accent); }
+  .stat { color:var(--lm-muted); font-size:12.5px; }
+</style></head>
+<body><div class="box">
+  <div class="ring">
+    <svg width="260" height="260"><circle cx="130" cy="130" r="118" fill="none" stroke="var(--lm-line)" stroke-width="10"/>
+      <circle id="arc" cx="130" cy="130" r="118" fill="none" stroke="var(--lm-accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="741.4" stroke-dashoffset="0"/></svg>
+    <div class="time"><b id="t">25:00</b><span id="label">Skupienie</span></div>
+  </div>
+  <div class="row modes"><button data-m="25">Praca 25</button><button data-m="5">Przerwa 5</button><button data-m="15">Długa 15</button></div>
+  <div class="row"><button class="primary" id="go">Start</button><button id="reset">Reset</button></div>
+  <div class="stat" id="stat"></div>
+</div>
+<script>
+const LM = window.localmind;
+let total = 25*60, left = total, timer = null, mode = 25, today = 0, day = new Date().toDateString();
+const $ = id => document.getElementById(id), arc = $('arc'), C = 741.4;
+const labels = {25:'Skupienie', 5:'Przerwa', 15:'Długa przerwa'};
+function draw(){ const m=Math.floor(left/60), s=left%60; $('t').textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  arc.style.strokeDashoffset = C*(1-left/total); $('label').textContent = labels[mode]; $('go').textContent = timer?'Pauza':'Start';
+  document.querySelectorAll('.modes button').forEach(b=>b.classList.toggle('on', +b.dataset.m===mode));
+  $('stat').textContent = 'Dzisiaj ukończone sesje: ' + today; document.title = $('t').textContent; }
+function setMode(m){ stop(); mode=m; total=left=m*60; draw(); }
+function stop(){ if(timer){clearInterval(timer); timer=null;} draw(); }
+function tick(){ left--; if(left<=0){ stop(); left=0; draw();
+    if(mode===25){ today++; LM.set('stats', JSON.stringify({day, today})); LM.notify('Pomodoro','Sesja skończona — czas na przerwę.'); setMode(5); }
+    else { LM.notify('Pomodoro','Przerwa skończona — wracamy do pracy.'); setMode(25); } } draw(); }
+$('go').onclick = () => { if(timer) stop(); else { timer = setInterval(tick, 1000); draw(); } };
+$('reset').onclick = () => setMode(mode);
+document.querySelectorAll('.modes button').forEach(b => b.onclick = () => setMode(+b.dataset.m));
+LM.get('stats').then(v => { try { const o = JSON.parse(v); if(o.day===day) today=o.today; } catch(e){} draw(); });
+draw();
+</script></body></html>

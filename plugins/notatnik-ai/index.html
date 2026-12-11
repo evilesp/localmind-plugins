@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Notatnik AI</title>
+<style>
+  body { display:flex; flex-direction:column; height:100vh; box-sizing:border-box; padding:16px 20px; gap:12px; }
+  textarea { flex:1; resize:none; background:var(--lm-card); border:1px solid var(--lm-line); border-radius:14px; padding:14px; line-height:1.5; outline:none; }
+  textarea:focus { border-color:var(--lm-accent); }
+  .bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  button { background:var(--lm-card); border:1px solid var(--lm-line); border-radius:10px; padding:7px 14px; cursor:pointer; }
+  button:hover { border-color:var(--lm-accent); }
+  button:disabled { opacity:.5; cursor:default; }
+  .out { background:var(--lm-card); border-radius:14px; padding:12px 14px; white-space:pre-wrap; max-height:34vh; overflow:auto; display:none; }
+  .muted { color:var(--lm-muted); font-size:12px; margin-left:auto; }
+</style></head>
+<body>
+  <textarea id="n" placeholder="Pisz tutaj… zapisuje się samo."></textarea>
+  <div class="bar">
+    <button data-a="sum">Streść</button><button data-a="fix">Popraw styl</button><button data-a="todo">Wyciągnij zadania</button>
+    <button id="ins" style="display:none">Wstaw wynik do notatki</button><span class="muted" id="st"></span>
+  </div>
+  <div class="out" id="out"></div>
+<script>
+const LM = window.localmind, n = document.getElementById('n'), out = document.getElementById('out'), st = document.getElementById('st');
+const prompts = {
+  sum: ['Streść tę notatkę w 3–5 punktach. Nie dodawaj niczego od siebie.', 'Streszczam…'],
+  fix: ['Popraw styl i interpunkcję tej notatki. Zachowaj sens i język. Zwróć tylko poprawiony tekst.', 'Poprawiam…'],
+  todo: ['Wypisz z tej notatki wszystkie zadania do zrobienia jako listę punktowaną. Jeśli nie ma zadań, napisz „Brak zadań”.', 'Szukam zadań…']
+};
+let t; n.addEventListener('input', () => { clearTimeout(t); st.textContent = '…'; t = setTimeout(() => LM.set('note', n.value).then(() => st.textContent = 'zapisano'), 500); });
+LM.get('note').then(v => { if (v) n.value = v; });
+document.querySelectorAll('[data-a]').forEach(b => b.onclick = async () => {
+  if (!n.value.trim()) return;
+  const [sys, msg] = prompts[b.dataset.a]; st.textContent = msg; document.querySelectorAll('button').forEach(x => x.disabled = true);
+  try { out.textContent = await LM.ask(n.value, sys); out.style.display = 'block'; document.getElementById('ins').style.display = 'inline-block'; st.textContent = ''; }
+  catch (e) { out.textContent = 'Nie udało się: ' + e; out.style.display = 'block'; st.textContent = ''; }
+  document.querySelectorAll('button').forEach(x => x.disabled = false);
+});
+document.getElementById('ins').onclick = () => { n.value += '\n\n' + out.textContent; n.dispatchEvent(new Event('input')); };
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+  "id": "system-monitor",
+  "name": "Monitor systemu",
+  "version": "1.0.0",
+  "icon": "gauge.with.dots.needle.67percent",
+  "author": "evilesp",
+  "description": "Obciążenie procesora, pamięć, dysk i czas pracy Maca na żywo. AI może zapytać o stan komputera.",
+  "entry": "index.html",
+  "engine": { "command": "zsh", "args": ["engine.sh"] },
+  "tools": [
+    { "name": "system_stats", "description": "Returns the current CPU load, memory use, disk use and uptime of this Mac.", "method": "stats", "params": [] }
+  ]
+}

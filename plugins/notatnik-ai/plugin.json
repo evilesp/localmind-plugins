@@ -1,0 +1,9 @@
+{
+  "id": "notatnik-ai",
+  "name": "Notatnik AI",
+  "version": "1.0.0",
+  "icon": "note.text",
+  "author": "evilesp",
+  "description": "Szybki notatnik zapisywany na tym Macu, z przyciskami AI: streść, popraw styl, wyciągnij zadania.",
+  "entry": "index.html"
+}

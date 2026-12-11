@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Monitor systemu</title>
+<style>
+  body { padding:22px; }
+  h2 { margin:0 0 16px; font-size:15px; font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; max-width:900px; }
+  .card { background:var(--lm-card); border-radius:16px; padding:16px; }
+  .card .k { color:var(--lm-muted); font-size:12px; margin-bottom:6px; }
+  .card .v { font-size:26px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .bar { height:7px; background:var(--lm-line); border-radius:5px; margin-top:12px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; background:var(--lm-accent); border-radius:5px; transition:width .5s; }
+  .sub { color:var(--lm-muted); font-size:12px; margin-top:8px; }
+  #err { color:#e5484d; margin-top:14px; }
+</style></head>
+<body>
+  <h2>Ten Mac na żywo</h2>
+  <div class="grid">
+    <div class="card"><div class="k">Procesor</div><div class="v" id="cpu">—</div><div class="bar"><i id="cpub"></i></div><div class="sub" id="cpus"></div></div>
+    <div class="card"><div class="k">Pamięć</div><div class="v" id="mem">—</div><div class="bar"><i id="memb"></i></div><div class="sub" id="mems"></div></div>
+    <div class="card"><div class="k">Dysk</div><div class="v" id="disk">—</div><div class="bar"><i id="diskb"></i></div><div class="sub" id="disks"></div></div>
+    <div class="card"><div class="k">Czas pracy</div><div class="v" id="up">—</div></div>
+  </div>
+  <div id="err"></div>
+<script>
+const $ = id => document.getElementById(id), gb = b => (b/1073741824).toFixed(1)+' GB';
+async function refresh(){
+  try {
+    const s = await window.localmind.engine('stats'); $('err').textContent = '';
+    const cpu = Math.min(100, s.load / s.cores * 100); $('cpu').textContent = cpu.toFixed(0)+'%'; $('cpub').style.width = cpu+'%'; $('cpus').textContent = 'obciążenie '+s.load+' · rdzenie '+s.cores;
+    const m = s.memUsed / s.memTotal * 100; $('mem').textContent = m.toFixed(0)+'%'; $('memb').style.width = m+'%'; $('mems').textContent = gb(s.memUsed)+' z '+gb(s.memTotal);
+    const d = s.diskUsed / s.diskTotal * 100; $('disk').textContent = d.toFixed(0)+'%'; $('diskb').style.width = d+'%'; $('disks').textContent = gb(s.diskUsed)+' z '+gb(s.diskTotal);
+    const u = s.uptime, days = Math.floor(u/86400), h = Math.floor(u%86400/3600), mi = Math.floor(u%3600/60);
+    $('up').textContent = (days?days+' d ':'')+h+' g '+mi+' min';
+  } catch (e) { $('err').textContent = 'Silnik nie odpowiada: ' + e; }
+}
+refresh(); setInterval(refresh, 3000);
+</script></body></html>

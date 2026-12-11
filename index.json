@@ -1,0 +1,129 @@
+{
+  "plugins": [
+    {
+      "id": "notatnik-ai",
+      "name": "Notatnik AI",
+      "description": "Szybki notatnik zapisywany na tym Macu, z przyciskami AI: streść, popraw styl, wyciągnij zadania.",
+      "version": "1.0.0",
+      "icon": "note.text",
+      "author": "evilesp",
+      "path": "plugins/notatnik-ai",
+      "files": [
+        "index.html",
+        "plugin.json"
+      ],
+      "engine": false
+    },
+    {
+      "id": "pomodoro",
+      "name": "Pomodoro",
+      "description": "Licznik pracy i przerw (25/5) z powiadomieniami i dzisiejszym licznikiem sesji.",
+      "version": "1.0.0",
+      "icon": "timer",
+      "author": "evilesp",
+      "path": "plugins/pomodoro",
+      "files": [
+        "index.html",
+        "plugin.json"
+      ],
+      "engine": false
+    },
+    {
+      "id": "system-monitor",
+      "name": "Monitor systemu",
+      "description": "Obciążenie procesora, pamięć, dysk i czas pracy Maca na żywo. AI może zapytać o stan komputera.",
+      "version": "1.0.0",
+      "icon": "gauge.with.dots.needle.67percent",
+      "author": "evilesp",
+      "path": "plugins/system-monitor",
+      "files": [
+        "engine.sh",
+        "index.html",
+        "plugin.json"
+      ],
+      "engine": true
+    }
+  ],
+  "skills": [
+    {
+      "name": "code-review",
+      "description": "Przegląd kodu pod kątem błędów, bezpieczeństwa i czytelności. Zwraca uporządkowaną listę uwag z ważnością i propozycją poprawki.",
+      "path": "skills/code-review",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "commit-message",
+      "description": "Pisze komunikat commita (Conventional Commits) na podstawie diffa lub opisu zmian: krótki tytuł i, jeśli trzeba, treść z uzasadnieniem.",
+      "path": "skills/commit-message",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "napisz-email",
+      "description": "Pisze lub poprawia e-mail: dobiera ton (formalny, uprzejmy, bezpośredni), krótki temat i jasną prośbę. Zwraca gotowy tekst do wysłania.",
+      "path": "skills/napisz-email",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "notatki-ze-spotkania",
+      "description": "Zamienia surowe notatki lub transkrypcję spotkania w uporządkowane notatki: decyzje, zadania z właścicielami i terminami, otwarte pytania.",
+      "path": "skills/notatki-ze-spotkania",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "plan-dnia",
+      "description": "Układa realistyczny plan dnia lub tygodnia z blokami czasu, priorytetami i przerwami na podstawie listy zadań i dostępnego czasu.",
+      "path": "skills/plan-dnia",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "podsumuj-artykul",
+      "description": "Streszcza artykuł, stronę lub długi tekst: najważniejsze tezy, fakty, liczby i wniosek — krótko i bez zmyślania.",
+      "path": "skills/podsumuj-artykul",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "regex-helper",
+      "description": "Układa i tłumaczy wyrażenia regularne: podaje wzorzec, objaśnia go kawałek po kawałku i pokazuje przykłady dopasowań i niedopasowań.",
+      "path": "skills/regex-helper",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "sql-pomocnik",
+      "description": "Pisze, poprawia i tłumaczy zapytania SQL. Pyta o schemat i dialekt, ostrzega przed zapytaniami modyfikującymi dane.",
+      "path": "skills/sql-pomocnik",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "tlumacz-pl-en",
+      "description": "Tłumaczy między polskim a angielskim naturalnie, z zachowaniem tonu i terminologii. Pyta o rejestr, gdy ma to znaczenie.",
+      "path": "skills/tlumacz-pl-en",
+      "files": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "wyjasnij-prosto",
+      "description": "Tłumaczy trudne pojęcie prostymi słowami, z analogią z codziennego życia i przykładem. Dopasowuje poziom do rozmówcy.",
+      "path": "skills/wyjasnij-prosto",
+      "files": [
+        "SKILL.md"
+      ]
+    }
+  ]
+}
