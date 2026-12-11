@@ -1,10 +1,12 @@
 {
   "id": "tlumacz-na-zywo",
   "name": "Tłumacz na żywo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "icon": "captions.bubble",
   "author": "evilesp",
-  "description": "Słucha mikrofonu i na bieżąco tłumaczy to, co słyszy, na wybrany język (rozpoznawanie mowy na tym Macu, tłumaczenie przez Twój model).",
+  "description": "Słucha mikrofonu bez przerwy i na bieżąco tłumaczy to, co słyszy, na wybrany język: wstępne tłumaczenie jeszcze w trakcie mówienia, gotowe zdania z czasem tłumaczenia, czytanie tłumaczenia na głos, duże litery. Rozpoznawanie mowy i tłumaczenie działają na tym Macu.",
   "entry": "index.html",
-  "permissions": ["listen"]
+  "permissions": [
+    "listen"
+  ]
 }

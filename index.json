@@ -119,8 +119,8 @@
   {
    "id": "tlumacz-na-zywo",
    "name": "Tłumacz na żywo",
-   "description": "Słucha mikrofonu i na bieżąco tłumaczy to, co słyszy, na wybrany język (rozpoznawanie mowy na tym Macu, tłumaczenie przez Twój model).",
-   "version": "1.0.0",
+   "description": "Słucha mikrofonu bez przerwy i na bieżąco tłumaczy to, co słyszy, na wybrany język: wstępne tłumaczenie jeszcze w trakcie mówienia, gotowe zdania z czasem tłumaczenia, czytanie tłumaczenia na głos, duże litery. Rozpoznawanie mowy i tłumaczenie działają na tym Macu.",
+   "version": "1.1.0",
    "icon": "captions.bubble",
    "author": "evilesp",
    "path": "plugins/tlumacz-na-zywo",
@@ -142,14 +142,16 @@
    "native": true,
    "builds": [
     "36-intel",
-    "36-main"
+    "36-main",
+    "37-intel",
+    "37-main"
    ]
   },
   {
    "id": "localmusic",
    "name": "LocalMusic",
    "description": "Odtwarzacz muzyki: Twoja biblioteka, utwory AI i muzyka z internetu z wyszukiwarką.",
-   "version": "1.1.0",
+   "version": "1.2.0",
    "icon": "music.note",
    "author": "evilesp",
    "path": "native/localmusic",
@@ -157,7 +159,9 @@
    "native": true,
    "builds": [
     "36-intel",
-    "36-main"
+    "36-main",
+    "37-intel",
+    "37-main"
    ]
   },
   {
@@ -172,7 +176,9 @@
    "native": true,
    "builds": [
     "36-intel",
-    "36-main"
+    "36-main",
+    "37-intel",
+    "37-main"
    ]
   }
  ],

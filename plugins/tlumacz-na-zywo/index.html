@@ -1,48 +1,124 @@
 <!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><title>Tłumacz na żywo</title>
 <style>
-  html, body { height:100%; } body { display:flex; flex-direction:column; box-sizing:border-box; padding:16px 20px; gap:12px; }
-  .bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-  select, button { background:var(--lm-card); border:1px solid var(--lm-line); border-radius:10px; padding:7px 12px; }
-  button { cursor:pointer; } button:hover { border-color:var(--lm-accent); }
-  button.rec { background:var(--lm-accent); color:#fff; border-color:transparent; } button.live { background:#ff453a; color:#fff; border-color:transparent; }
-  .log { flex:1; overflow:auto; display:flex; flex-direction:column; gap:10px; }
-  .pair { background:var(--lm-card); border-radius:14px; padding:11px 14px; }
-  .src { color:var(--lm-muted); font-size:12.5px; } .dst { font-size:16px; margin-top:4px; line-height:1.4; }
-  .now { min-height:22px; color:var(--lm-muted); font-style:italic; border-top:1px solid var(--lm-line); padding-top:8px; }
+  :root { --fs: 20px; }
+  html, body { height:100%; } body { display:flex; flex-direction:column; box-sizing:border-box; padding:14px 18px; gap:10px; }
+  .bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  select, button { background:var(--lm-card); border:1px solid var(--lm-line); border-radius:10px; padding:6px 11px; color:var(--lm-text); font:inherit; }
+  button { cursor:pointer; } button:hover { border-color:var(--lm-accent); } button.on { border-color:var(--lm-accent); background:color-mix(in srgb, var(--lm-accent) 18%, var(--lm-card)); }
+  button.rec { background:var(--lm-accent); color:#fff; border-color:transparent; font-weight:600; } button.live { background:#ff453a; color:#fff; border-color:transparent; font-weight:600; }
+  .sw { padding:6px 9px; }
+  .meter { width:70px; height:6px; border-radius:3px; background:var(--lm-line); overflow:hidden; } .meter i { display:block; height:100%; width:0; background:#30d158; transition:width .1s; }
+  .log { flex:1; overflow:auto; display:flex; flex-direction:column; gap:8px; padding-right:2px; }
+  .pair { background:var(--lm-card); border-radius:14px; padding:10px 14px; }
+  .src { color:var(--lm-muted); font-size:calc(var(--fs) * .62); line-height:1.35; }
+  .dst { font-size:var(--fs); margin-top:3px; line-height:1.35; font-weight:500; }
+  .dst.wait { color:var(--lm-muted); } .dst.fail { color:#ff453a; font-size:calc(var(--fs) * .7); }
+  .ms { color:var(--lm-muted); font-size:10.5px; margin-left:8px; font-weight:400; }
+  .liveBox { border-top:1px solid var(--lm-line); padding-top:8px; min-height:78px; }
+  .liveSrc { color:var(--lm-muted); font-size:calc(var(--fs) * .62); font-style:italic; min-height:1.3em; }
+  .liveDst { font-size:var(--fs); line-height:1.35; margin-top:3px; color:var(--lm-accent); min-height:1.35em; }
   .muted { color:var(--lm-muted); font-size:12.5px; } .err { color:#ff453a; font-size:12.5px; }
 </style></head>
 <body>
   <div class="bar">
-    <span class="muted">Mówię:</span>
-    <select id="from"><option value="pl-PL">polski</option><option value="en-US">angielski</option><option value="de-DE">niemiecki</option><option value="fr-FR">francuski</option><option value="es-ES">hiszpański</option><option value="it-IT">włoski</option><option value="uk-UA">ukraiński</option></select>
-    <span class="muted">→ tłumacz na:</span>
-    <select id="to"><option>angielski</option><option>polski</option><option>niemiecki</option><option>francuski</option><option>hiszpański</option><option>włoski</option><option>ukraiński</option></select>
-    <button id="go" class="rec">● Słuchaj</button><button id="clr">Wyczyść</button>
-    <span class="err" id="err"></span>
+    <span class="muted">Mówię:</span><select id="from"></select>
+    <button class="sw" id="swap" title="Zamień języki">⇄</button>
+    <span class="muted">tłumacz na:</span><select id="to"></select>
+    <button id="go" class="rec">● Słuchaj</button>
+    <div class="meter" title="Głośność mikrofonu"><i id="lvl"></i></div>
+    <span style="flex:1"></span>
+    <button id="spk" title="Czytaj tłumaczenie na głos (używaj słuchawek, żeby mikrofon go nie słyszał)">🔊 Czytaj</button>
+    <button id="sm" class="sw" title="Mniejsze litery">A−</button><button id="bg" class="sw" title="Większe litery">A+</button>
+    <button id="cp">Kopiuj</button><button id="clr">Wyczyść</button>
   </div>
-  <div class="log" id="log"><div class="muted" id="hint">Naciśnij „Słuchaj” i mów. Tłumaczenie pojawia się po każdym zdaniu. Mikrofon jest używany tylko, gdy słuchasz.</div></div>
-  <div class="now" id="now"></div>
+  <div class="err" id="err"></div>
+  <div class="log" id="log"><div class="muted" id="hint">Naciśnij „Słuchaj” i mów. Słucham bez przerwy: tłumaczenie pojawia się na bieżąco (szare = wstępne), a gotowe zdania lądują wyżej z czasem tłumaczenia. Mikrofon działa tylko wtedy, gdy słuchasz; nic nie opuszcza tego Maca (rozpoznawanie i model są lokalne). Najszybciej działa z małym modelem.</div></div>
+  <div class="liveBox"><div class="liveSrc" id="liveSrc"></div><div class="liveDst" id="liveDst"></div></div>
 <script>
 const LM = window.localmind, $ = id => document.getElementById(id);
-let on = false, done = 0, timer = null, text = '', busy = Promise.resolve();
-const lang = () => $('from').selectedOptions[0].textContent;
-function addPair(src, dst) { const h = $('hint'); if (h) h.remove(); const p = document.createElement('div'); p.className = 'pair';
-  const a = document.createElement('div'); a.className = 'src'; a.textContent = src; const b = document.createElement('div'); b.className = 'dst'; b.textContent = dst; p.append(a, b);
-  $('log').append(p); $('log').scrollTop = 1e9; return b; }
-function flush() {
-  const chunk = text.slice(done).trim(); if (!chunk) return; done = text.length;
-  const out = addPair(chunk, '…');
-  busy = busy.then(async () => { try { out.textContent = (await LM.ask(chunk, 'Translate the user text from ' + lang() + ' into ' + $('to').value + '. Reply with the translation only, no comments.')).trim(); } catch (e) { out.textContent = '(błąd tłumaczenia)'; } });
+const LANGS = [['pl-PL','polski','Polish'],['en-US','angielski','English'],['de-DE','niemiecki','German'],['fr-FR','francuski','French'],['es-ES','hiszpański','Spanish'],['it-IT','włoski','Italian'],['uk-UA','ukraiński','Ukrainian'],['pt-PT','portugalski','Portuguese'],['nl-NL','niderlandzki','Dutch'],['cs-CZ','czeski','Czech'],['ru-RU','rosyjski','Russian'],['ja-JP','japoński','Japanese'],['zh-CN','chiński','Chinese'],['ko-KR','koreański','Korean'],['tr-TR','turecki','Turkish'],['ar-SA','arabski','Arabic']];
+for (const s of [$('from'), $('to')]) for (const l of LANGS) s.add(new Option(l[1], l[0]));
+const name = code => LANGS.find(l => l[0] === code)[2];
+let on = false, speak = false, fs = 20, sents = {}, newest = 0, ver = 0, draftBusy = false, lastDraftAt = 0, lastDraftSrc = '', lastFinalSrc = '', chain = Promise.resolve();
+
+const sentences = t => (t.match(/[^.!?…]+[.!?…]+["”')]*\s*|[^.!?…]+$/g) || []).map(x => x.trim()).filter(Boolean);
+async function load() {
+  const f = await LM.get('from'), t = await LM.get('to'), sp = await LM.get('speak'), z = await LM.get('fs');
+  $('from').value = f || 'pl-PL'; $('to').value = t || 'en-US'; speak = sp === '1'; fs = +z || 20; paint();
 }
+function paint() { document.documentElement.style.setProperty('--fs', fs + 'px'); $('spk').className = speak ? 'on' : ''; }
+function save() { LM.set('from', $('from').value); LM.set('to', $('to').value); LM.set('speak', speak ? '1' : '0'); LM.set('fs', String(fs)); }
+
+function addPair(src) {
+  const h = $('hint'); if (h) h.remove();
+  const p = document.createElement('div'); p.className = 'pair';
+  const a = document.createElement('div'); a.className = 'src'; a.textContent = src;
+  const b = document.createElement('div'); b.className = 'dst wait'; b.textContent = '…';
+  p.append(a, b); const log = $('log'); const near = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
+  log.append(p); if (near) log.scrollTop = 1e9; return b;
+}
+function commit(src) {
+  src = src.trim(); if (!src) return;
+  const out = addPair(src), ctx = lastFinalSrc; lastFinalSrc = src;
+  const from = name($('from').value), to = name($('to').value), toCode = $('to').value;
+  const run = async () => {
+    try {
+      const r = JSON.parse(await LM.translate(src, from, to, ctx, false));
+      out.className = 'dst'; out.textContent = r.text || '…';
+      if (r.ms) { const m = document.createElement('span'); m.className = 'ms'; m.textContent = (r.ms / 1000).toFixed(1) + ' s'; out.append(m); }
+      if (speak && r.text) LM.speak(r.text, toCode);
+    } catch (e) {
+      out.className = 'dst fail'; out.textContent = 'Nie udało się przetłumaczyć (' + String(e).slice(0, 80) + ') ';
+      const b = document.createElement('button'); b.textContent = '↻ Ponów'; b.onclick = () => { out.className = 'dst wait'; out.textContent = '…'; chain = chain.then(run); }; out.append(b);
+    }
+  };
+  chain = chain.then(run);
+}
+
+// wstępne tłumaczenie bieżącej wypowiedzi (szkic), żeby wynik pojawiał się, zanim skończysz mówić
+async function draft(text, v) {
+  draftBusy = true;
+  try {
+    const r = JSON.parse(await LM.translate(text, name($('from').value), name($('to').value), lastFinalSrc, true));
+    if (!r.skipped && v === ver && on) $('liveDst').textContent = r.text;
+  } catch (e) { /* szkic nie jest ważny */ }
+  draftBusy = false; lastDraftAt = Date.now();
+  if (on && v === ver && $('liveSrc').textContent !== lastDraftSrc && $('liveSrc').textContent) scheduleDraft();
+}
+let dt = null;
+function scheduleDraft() {
+  clearTimeout(dt);
+  dt = setTimeout(() => { const t = $('liveSrc').textContent; if (!on || draftBusy || !t || t === lastDraftSrc) return; lastDraftSrc = t; draft(t, ver); }, Math.max(150, 700 - (Date.now() - lastDraftAt)));
+}
+
 LM.on('listen', d => {
   if (d.error) { $('err').textContent = d.error; stop(); return; }
-  if (d.ended) { if (on) { flush(); done = 0; text = ''; start(); } return; }
-  text = d.text || ''; $('now').textContent = text.slice(done);
-  clearTimeout(timer); timer = setTimeout(flush, 1400);
+  if (d.level !== undefined) { $('lvl').style.width = Math.round(parseFloat(d.level) * 100) + '%'; return; }
+  const u = d.u || 0;
+  if (d.partial !== undefined) {
+    newest = Math.max(newest, u);
+    const s = sentences(d.partial); let n = sents[u] || 0;
+    // dłuższa wypowiedź: gotowe zdania tłumaczymy od razu, a na żywo zostaje tylko ostatnie
+    while (s.length - n >= 2) { commit(s[n]); n++; ver++; lastDraftSrc = ''; $('liveDst').textContent = ''; }
+    sents[u] = n;
+    $('liveSrc').textContent = s.slice(n).join(' '); scheduleDraft();
+  }
+  if (d.final !== undefined) {
+    const s = sentences(d.final), rest = s.slice(Math.min(sents[u] || 0, s.length)).join(' ');
+    delete sents[u];
+    if (u >= newest) { ver++; lastDraftSrc = ''; $('liveSrc').textContent = ''; $('liveDst').textContent = ''; }   // nowsza wypowiedź już trwa — jej podglądu nie czyścimy
+    commit(rest);
+  }
 });
-function start() { $('err').textContent = ''; LM.listen($('from').value).catch(e => { $('err').textContent = String(e); stop(); }); }
-function stop() { on = false; clearTimeout(timer); flush(); $('now').textContent = ''; $('go').textContent = '● Słuchaj'; $('go').className = 'rec'; LM.unlisten(); }
-$('go').onclick = () => { if (on) { stop(); } else { on = true; done = 0; text = ''; $('go').textContent = '■ Stop'; $('go').className = 'live'; start(); } };
-$('clr').onclick = () => { $('log').innerHTML = ''; };
+function start() { $('err').textContent = ''; sents = {}; newest = 0; ver++; LM.listenLive($('from').value).catch(e => { $('err').textContent = String(e); stop(); }); }
+function stop() { on = false; clearTimeout(dt); LM.unlisten(); LM.stopSpeak(); $('go').textContent = '● Słuchaj'; $('go').className = 'rec'; $('lvl').style.width = '0'; const t = $('liveSrc').textContent; if (t) commit(t); $('liveSrc').textContent = ''; $('liveDst').textContent = ''; }
+$('go').onclick = () => { if (on) { stop(); } else { on = true; $('go').textContent = '■ Stop'; $('go').className = 'live'; start(); } };
+$('swap').onclick = () => { const f = $('from').value; $('from').value = $('to').value; $('to').value = f; save(); if (on) { LM.unlisten(); setTimeout(start, 250); } };
+$('from').onchange = () => { save(); if (on) { LM.unlisten(); setTimeout(start, 250); } }; $('to').onchange = save;
+$('spk').onclick = () => { speak = !speak; if (!speak) LM.stopSpeak(); paint(); save(); };
+$('sm').onclick = () => { fs = Math.max(12, fs - 2); paint(); save(); }; $('bg').onclick = () => { fs = Math.min(64, fs + 2); paint(); save(); };
+$('clr').onclick = () => { $('log').innerHTML = ''; lastFinalSrc = ''; };
+$('cp').onclick = () => { const t = [...document.querySelectorAll('.pair')].map(p => p.children[0].textContent + '\n→ ' + p.children[1].childNodes[0].textContent).join('\n\n'); navigator.clipboard && navigator.clipboard.writeText(t).catch(() => {}); };
+load();
 </script></body></html>
