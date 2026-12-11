@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Tłumacz na żywo</title>
+<style>
+  html, body { height:100%; } body { display:flex; flex-direction:column; box-sizing:border-box; padding:16px 20px; gap:12px; }
+  .bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  select, button { background:var(--lm-card); border:1px solid var(--lm-line); border-radius:10px; padding:7px 12px; }
+  button { cursor:pointer; } button:hover { border-color:var(--lm-accent); }
+  button.rec { background:var(--lm-accent); color:#fff; border-color:transparent; } button.live { background:#ff453a; color:#fff; border-color:transparent; }
+  .log { flex:1; overflow:auto; display:flex; flex-direction:column; gap:10px; }
+  .pair { background:var(--lm-card); border-radius:14px; padding:11px 14px; }
+  .src { color:var(--lm-muted); font-size:12.5px; } .dst { font-size:16px; margin-top:4px; line-height:1.4; }
+  .now { min-height:22px; color:var(--lm-muted); font-style:italic; border-top:1px solid var(--lm-line); padding-top:8px; }
+  .muted { color:var(--lm-muted); font-size:12.5px; } .err { color:#ff453a; font-size:12.5px; }
+</style></head>
+<body>
+  <div class="bar">
+    <span class="muted">Mówię:</span>
+    <select id="from"><option value="pl-PL">polski</option><option value="en-US">angielski</option><option value="de-DE">niemiecki</option><option value="fr-FR">francuski</option><option value="es-ES">hiszpański</option><option value="it-IT">włoski</option><option value="uk-UA">ukraiński</option></select>
+    <span class="muted">→ tłumacz na:</span>
+    <select id="to"><option>angielski</option><option>polski</option><option>niemiecki</option><option>francuski</option><option>hiszpański</option><option>włoski</option><option>ukraiński</option></select>
+    <button id="go" class="rec">● Słuchaj</button><button id="clr">Wyczyść</button>
+    <span class="err" id="err"></span>
+  </div>
+  <div class="log" id="log"><div class="muted" id="hint">Naciśnij „Słuchaj” i mów. Tłumaczenie pojawia się po każdym zdaniu. Mikrofon jest używany tylko, gdy słuchasz.</div></div>
+  <div class="now" id="now"></div>
+<script>
+const LM = window.localmind, $ = id => document.getElementById(id);
+let on = false, done = 0, timer = null, text = '', busy = Promise.resolve();
+const lang = () => $('from').selectedOptions[0].textContent;
+function addPair(src, dst) { const h = $('hint'); if (h) h.remove(); const p = document.createElement('div'); p.className = 'pair';
+  const a = document.createElement('div'); a.className = 'src'; a.textContent = src; const b = document.createElement('div'); b.className = 'dst'; b.textContent = dst; p.append(a, b);
+  $('log').append(p); $('log').scrollTop = 1e9; return b; }
+function flush() {
+  const chunk = text.slice(done).trim(); if (!chunk) return; done = text.length;
+  const out = addPair(chunk, '…');
+  busy = busy.then(async () => { try { out.textContent = (await LM.ask(chunk, 'Translate the user text from ' + lang() + ' into ' + $('to').value + '. Reply with the translation only, no comments.')).trim(); } catch (e) { out.textContent = '(błąd tłumaczenia)'; } });
+}
+LM.on('listen', d => {
+  if (d.error) { $('err').textContent = d.error; stop(); return; }
+  if (d.ended) { if (on) { flush(); done = 0; text = ''; start(); } return; }
+  text = d.text || ''; $('now').textContent = text.slice(done);
+  clearTimeout(timer); timer = setTimeout(flush, 1400);
+});
+function start() { $('err').textContent = ''; LM.listen($('from').value).catch(e => { $('err').textContent = String(e); stop(); }); }
+function stop() { on = false; clearTimeout(timer); flush(); $('now').textContent = ''; $('go').textContent = '● Słuchaj'; $('go').className = 'rec'; LM.unlisten(); }
+$('go').onclick = () => { if (on) { stop(); } else { on = true; done = 0; text = ''; $('go').textContent = '■ Stop'; $('go').className = 'live'; start(); } };
+$('clr').onclick = () => { $('log').innerHTML = ''; };
+</script></body></html>

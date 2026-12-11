@@ -1,0 +1,46 @@
+{
+  "id": "matrix-bot",
+  "name": "Matrix bot",
+  "version": "1.1.0",
+  "icon": "bubble.left.and.text.bubble.right",
+  "author": "evilesp",
+  "description": "Twój model odpowiada na wiadomości w Matrixie (konto bota na dowolnym serwerze, np. matrix.org). Pokoje bez szyfrowania.",
+  "entry": "index.html",
+  "engine": {
+    "command": "python3",
+    "args": [
+      "engine.py"
+    ]
+  },
+  "settings": [
+    {
+      "key": "homeserver",
+      "label": "Serwer",
+      "type": "text",
+      "default": "https://matrix.org",
+      "help": "Adres serwera konta bota, np. https://matrix.org"
+    },
+    {
+      "key": "token",
+      "label": "Token dostępu bota",
+      "type": "secret",
+      "help": "Element → Ustawienia → Pomoc i informacje → Zaawansowane → Token dostępu konta bota."
+    },
+    {
+      "key": "allowed",
+      "label": "Dozwolone konta",
+      "type": "text",
+      "help": "Po przecinku, np. @ala:matrix.org. Bot odpowiada tylko tym osobom i sam przyjmuje ich zaproszenia. Napisz „!id”, a poda Twoje konto."
+    },
+    {
+      "key": "everyone",
+      "label": "Odpisuj każdemu",
+      "type": "toggle",
+      "default": "false",
+      "help": "Bot odpowiada każdemu, kto napisze lub zaprosi go do pokoju (do 10 wiadomości na minutę od osoby). Styl, wulgarność i multimedia ustawisz niżej."
+    }
+  ],
+  "permissions": [
+    "ask"
+  ]
+}

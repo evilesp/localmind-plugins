@@ -1,0 +1,39 @@
+{
+  "id": "slack-bot",
+  "name": "Slack bot",
+  "version": "1.1.0",
+  "icon": "number",
+  "author": "evilesp",
+  "description": "Twój model odpowiada na wiadomości prywatne w Slacku (aplikacja Slack z tokenem bota). Działa, dopóki LocalMind jest włączony.",
+  "entry": "index.html",
+  "engine": {
+    "command": "python3",
+    "args": [
+      "engine.py"
+    ]
+  },
+  "settings": [
+    {
+      "key": "token",
+      "label": "Token bota (xoxb-…)",
+      "type": "secret",
+      "help": "api.slack.com/apps → Twoja aplikacja → OAuth & Permissions. Zakresy: im:history, im:read, chat:write, users:read. Zainstaluj aplikację w swoim workspace."
+    },
+    {
+      "key": "allowed",
+      "label": "ID użytkowników Slacka",
+      "type": "text",
+      "help": "Po przecinku, np. U01ABC23DEF. Bot odpowiada tylko tym osobom. Napisz do bota „/id”, a poda Twoje ID."
+    },
+    {
+      "key": "everyone",
+      "label": "Odpisuj każdemu",
+      "type": "toggle",
+      "default": "false",
+      "help": "Bot odpowiada każdemu, kto napisze do niego prywatnie (do 10 wiadomości na minutę od osoby). Wysyłanie plików wymaga uprawnienia files:write."
+    }
+  ],
+  "permissions": [
+    "ask"
+  ]
+}

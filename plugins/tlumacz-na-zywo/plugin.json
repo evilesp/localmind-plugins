@@ -1,0 +1,10 @@
+{
+  "id": "tlumacz-na-zywo",
+  "name": "Tłumacz na żywo",
+  "version": "1.0.0",
+  "icon": "captions.bubble",
+  "author": "evilesp",
+  "description": "Słucha mikrofonu i na bieżąco tłumaczy to, co słyszy, na wybrany język (rozpoznawanie mowy na tym Macu, tłumaczenie przez Twój model).",
+  "entry": "index.html",
+  "permissions": ["listen"]
+}
