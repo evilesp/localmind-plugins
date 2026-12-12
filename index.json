@@ -15,6 +15,21 @@
    "engine": true
   },
   {
+   "id": "imessage-bot",
+   "name": "iMessage",
+   "description": "Twój model odpisuje na iMessage (i SMS-y przez iPhone'a) z aplikacji Wiadomości na tym Macu — jak człowiek: Twoim stylem, ze zdjęciami, głosówkami, plikami. Odbiera z bazy Wiadomości, wysyła przez aplikację Wiadomości. Działa, dopóki LocalMind jest włączony.",
+   "version": "1.0.0",
+   "icon": "message.fill",
+   "author": "evilesp",
+   "path": "plugins/imessage-bot",
+   "files": [
+    "engine.py",
+    "index.html",
+    "plugin.json"
+   ],
+   "engine": true
+  },
+  {
    "id": "kalendarz-przypomnienia",
    "name": "Kalendarz i przypomnienia",
    "description": "Nowe narzędzia dla AI: dodawanie i odczyt wydarzeń z Kalendarza oraz przypomnień z aplikacji Przypomnienia. Bez własnego okna.",

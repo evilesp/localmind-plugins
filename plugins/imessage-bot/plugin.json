@@ -1,0 +1,40 @@
+{
+  "id": "imessage-bot",
+  "name": "iMessage",
+  "version": "1.0.0",
+  "icon": "message.fill",
+  "author": "evilesp",
+  "description": "Twój model odpisuje na iMessage (i SMS-y przez iPhone'a) z aplikacji Wiadomości na tym Macu — jak człowiek: Twoim stylem, ze zdjęciami, głosówkami, plikami. Odbiera z bazy Wiadomości, wysyła przez aplikację Wiadomości. Działa, dopóki LocalMind jest włączony.",
+  "entry": "index.html",
+  "engine": {
+    "command": "python3",
+    "args": [
+      "engine.py"
+    ]
+  },
+  "settings": [
+    {
+      "key": "allowed",
+      "label": "Numery i adresy, którym odpisuję",
+      "type": "text",
+      "help": "Po przecinku, np. +48600100200, ania@example.com. Bot odpowiada tylko tym osobom w rozmowach 1 na 1. Napisz do siebie z innego numeru „/id”, a bot poda dokładny identyfikator nadawcy."
+    },
+    {
+      "key": "everyone",
+      "label": "Odpisuj każdemu",
+      "type": "toggle",
+      "default": "false",
+      "help": "Bot odpowiada każdej osobie, która napisze do Ciebie w rozmowie 1 na 1 (do 10 wiadomości na minutę od osoby). Odpowiedzi wychodzą z Twojego konta iMessage — włączaj świadomie."
+    },
+    {
+      "key": "yield",
+      "label": "Nie odpisuj, gdy sam piszesz",
+      "type": "toggle",
+      "default": "true",
+      "help": "Jeśli w ciągu ostatnich 5 minut sam napisałeś w tej rozmowie (na Macu lub iPhonie), bot się nie wtrąca."
+    }
+  ],
+  "permissions": [
+    "ask"
+  ]
+}

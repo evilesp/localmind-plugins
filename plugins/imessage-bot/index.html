@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>iMessage</title>
+<style>
+  body { padding:18px 22px; max-width:760px; margin:0 auto; }
+  .card { background:var(--lm-card); border:1px solid var(--lm-line); border-radius:16px; padding:14px 16px; display:flex; gap:12px; align-items:center; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--lm-muted); flex:none; }
+  .dot.ok { background:#34c759; } .dot.err { background:#ff453a; }
+  h3 { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--lm-muted); margin:22px 0 8px; }
+  .msg { background:var(--lm-card); border-radius:12px; padding:9px 13px; margin-bottom:7px; }
+  .msg .who { font-weight:600; font-size:12.5px; } .msg .t { float:right; color:var(--lm-muted); font-size:11px; }
+  .msg.out .who { color:var(--lm-accent); }
+  .msg div.x { white-space:pre-wrap; margin-top:3px; }
+  .muted { color:var(--lm-muted); font-size:12.5px; }
+</style></head>
+<body>
+  <div class="card"><span class="dot" id="dot"></span><div><b id="st">…</b><div class="muted" style="line-height:1.45">Odpowiada Twój model z tego Maca, przez aplikację Wiadomości. Wpisz numery/adresy w Ustawienia → Wtyczki → iMessage. Wymagane zgody systemowe: <b>Pełny dostęp do dysku</b> dla LocalMind (odczyt wiadomości) i <b>Automatyzacja → Wiadomości</b> (wysyłanie; macOS zapyta przy pierwszej odpowiedzi). Aplikacja Wiadomości musi być zalogowana do iMessage.</div></div></div>
+  <h3>Ostatnia aktywność</h3><div id="list"><div class="muted">Jeszcze nic. Napisz do siebie z innego numeru.</div></div>
+<script>
+const LM = window.localmind, list = document.getElementById('list');
+function status(s) { const d = document.getElementById('dot'); document.getElementById('st').textContent = s; d.className = 'dot ' + (s.startsWith('działa') ? 'ok' : (s.startsWith('błąd') ? 'err' : '')); }
+function add(a, top = true) {
+  if (list.querySelector('.muted')) list.innerHTML = '';
+  const e = document.createElement('div'); e.className = 'msg ' + (a.incoming ? 'in' : 'out');
+  const w = document.createElement('span'); w.className = 'who'; w.textContent = a.who;
+  const t = document.createElement('span'); t.className = 't'; t.textContent = a.t;
+  const x = document.createElement('div'); x.className = 'x'; x.textContent = a.text;
+  e.append(t, w, x); top ? list.prepend(e) : list.append(e);
+}
+LM.on('status', d => status(d.status)); LM.on('activity', a => add(a));
+LM.engine('status', {}).then(r => { r = typeof r === 'string' ? JSON.parse(r) : r; status(r.status); (r.activity || []).forEach(a => add(a)); }).catch(() => status('silnik nie działa'));
+</script></body></html>
