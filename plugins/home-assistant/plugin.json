@@ -5,20 +5,83 @@
   "icon": "house",
   "author": "evilesp",
   "description": "Nowe narzędzia dla AI do sterowania domem przez Home Assistant: odczyt stanów i wywoływanie usług (światła, gniazdka, sceny). Bez własnego okna.",
-  "engine": { "command": "python3", "args": ["engine.py"] },
+  "engine": {
+    "command": "python3",
+    "args": [
+      "engine.py"
+    ]
+  },
   "settings": [
-    { "key": "url", "label": "Adres Home Assistant", "type": "text", "default": "http://homeassistant.local:8123", "help": "Adres w sieci domowej, np. http://192.168.1.10:8123" },
-    { "key": "token", "label": "Długoterminowy token dostępu", "type": "secret", "help": "Home Assistant → Twój profil → Zabezpieczenia → Długoterminowe tokeny dostępu." }
+    {
+      "key": "url",
+      "label": "Adres Home Assistant",
+      "type": "text",
+      "default": "http://homeassistant.local:8123",
+      "help": "Adres w sieci domowej, np. http://192.168.1.10:8123",
+      "label_en": "Home Assistant address"
+    },
+    {
+      "key": "token",
+      "label": "Długoterminowy token dostępu",
+      "type": "secret",
+      "help": "Home Assistant → Twój profil → Zabezpieczenia → Długoterminowe tokeny dostępu.",
+      "label_en": "Long-lived access token"
+    }
   ],
   "tools": [
-    { "name": "ha_list", "description": "Lists Home Assistant entities with their state. Optional domain filter such as light, switch, sensor, climate.", "params": [
-      { "name": "domain", "type": "string", "description": "Entity domain, e.g. light", "required": false } ] },
-    { "name": "ha_state", "description": "Returns the state and attributes of one Home Assistant entity.", "params": [
-      { "name": "entity_id", "type": "string", "description": "e.g. light.living_room" } ] },
-    { "name": "ha_call", "description": "Calls a Home Assistant service, e.g. domain light, service turn_on, entity_id light.living_room. 'data' is an optional JSON object string with extra fields such as brightness.", "params": [
-      { "name": "domain", "type": "string", "description": "Service domain, e.g. light" },
-      { "name": "service", "type": "string", "description": "Service name, e.g. turn_on" },
-      { "name": "entity_id", "type": "string", "description": "Target entity", "required": false },
-      { "name": "data", "type": "string", "description": "Extra service data as a JSON object string", "required": false } ] }
-  ]
+    {
+      "name": "ha_list",
+      "description": "Lists Home Assistant entities with their state. Optional domain filter such as light, switch, sensor, climate.",
+      "params": [
+        {
+          "name": "domain",
+          "type": "string",
+          "description": "Entity domain, e.g. light",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "ha_state",
+      "description": "Returns the state and attributes of one Home Assistant entity.",
+      "params": [
+        {
+          "name": "entity_id",
+          "type": "string",
+          "description": "e.g. light.living_room"
+        }
+      ]
+    },
+    {
+      "name": "ha_call",
+      "description": "Calls a Home Assistant service, e.g. domain light, service turn_on, entity_id light.living_room. 'data' is an optional JSON object string with extra fields such as brightness.",
+      "params": [
+        {
+          "name": "domain",
+          "type": "string",
+          "description": "Service domain, e.g. light"
+        },
+        {
+          "name": "service",
+          "type": "string",
+          "description": "Service name, e.g. turn_on"
+        },
+        {
+          "name": "entity_id",
+          "type": "string",
+          "description": "Target entity",
+          "required": false
+        },
+        {
+          "name": "data",
+          "type": "string",
+          "description": "Extra service data as a JSON object string",
+          "required": false
+        }
+      ],
+      "confirm": true
+    }
+  ],
+  "cli": "cli.js",
+  "description_en": "AI tools to control your home through Home Assistant: read states and call services (lights, plugs, scenes)."
 }

@@ -9,10 +9,13 @@
    "author": "evilesp",
    "path": "plugins/home-assistant",
    "files": [
+    "cli.js",
     "engine.py",
     "plugin.json"
    ],
-   "engine": true
+   "engine": true,
+   "cli": true,
+   "description_en": "AI tools to control your home through Home Assistant: read states and call services (lights, plugs, scenes)."
   },
   {
    "id": "imessage-bot",
@@ -23,11 +26,17 @@
    "author": "evilesp",
    "path": "plugins/imessage-bot",
    "files": [
+    "cli.js",
     "engine.py",
     "index.html",
     "plugin.json"
    ],
-   "engine": true
+   "engine": true,
+   "cli": true,
+   "description_en": "Your model replies to iMessage (and SMS via iPhone) from the Messages app on this Mac, like a person: your style, photos, voice notes, files.",
+   "platforms": [
+    "darwin"
+   ]
   },
   {
    "id": "kalendarz-przypomnienia",
@@ -38,10 +47,16 @@
    "author": "evilesp",
    "path": "plugins/kalendarz-przypomnienia",
    "files": [
+    "cli.js",
     "engine.py",
     "plugin.json"
    ],
-   "engine": true
+   "engine": true,
+   "cli": true,
+   "description_en": "AI tools: add and read Calendar events and Reminders.",
+   "platforms": [
+    "darwin"
+   ]
   },
   {
    "id": "matrix-bot",
@@ -52,11 +67,14 @@
    "author": "evilesp",
    "path": "plugins/matrix-bot",
    "files": [
+    "cli.js",
     "engine.py",
     "index.html",
     "plugin.json"
    ],
-   "engine": true
+   "engine": true,
+   "cli": true,
+   "description_en": "Your model answers Matrix messages (a bot account on any server, e.g. matrix.org). Unencrypted rooms."
   },
   {
    "id": "notatnik-ai",
@@ -67,10 +85,13 @@
    "author": "evilesp",
    "path": "plugins/notatnik-ai",
    "files": [
+    "cli.js",
     "index.html",
     "plugin.json"
    ],
-   "engine": false
+   "engine": false,
+   "cli": true,
+   "description_en": "A quick notepad stored on this computer, with AI: summarise, improve, extract tasks."
   },
   {
    "id": "podcasty",
@@ -81,11 +102,14 @@
    "author": "evilesp",
    "path": "plugins/podcasty",
    "files": [
+    "cli.js",
     "engine.py",
     "index.html",
     "plugin.json"
    ],
-   "engine": true
+   "engine": true,
+   "cli": true,
+   "description_en": "Podcast search and player: subscriptions, episodes, AI summaries. The AI can search podcasts too."
   },
   {
    "id": "pomodoro",
@@ -96,10 +120,13 @@
    "author": "evilesp",
    "path": "plugins/pomodoro",
    "files": [
+    "cli.js",
     "index.html",
     "plugin.json"
    ],
-   "engine": false
+   "engine": false,
+   "cli": true,
+   "description_en": "Work and break timer (25/5) with notifications."
   },
   {
    "id": "slack-bot",
@@ -110,11 +137,14 @@
    "author": "evilesp",
    "path": "plugins/slack-bot",
    "files": [
+    "cli.js",
     "engine.py",
     "index.html",
     "plugin.json"
    ],
-   "engine": true
+   "engine": true,
+   "cli": true,
+   "description_en": "Your model answers direct messages in Slack (a Slack app with a bot token)."
   },
   {
    "id": "system-monitor",
@@ -125,11 +155,14 @@
    "author": "evilesp",
    "path": "plugins/system-monitor",
    "files": [
+    "cli.js",
     "engine.sh",
     "index.html",
     "plugin.json"
    ],
-   "engine": true
+   "engine": true,
+   "cli": true,
+   "description_en": "CPU load, memory, disk and uptime; the AI can check them too."
   },
   {
    "id": "tlumacz-na-zywo",
@@ -140,10 +173,13 @@
    "author": "evilesp",
    "path": "plugins/tlumacz-na-zywo",
    "files": [
+    "cli.js",
     "index.html",
     "plugin.json"
    ],
-   "engine": false
+   "engine": false,
+   "cli": true,
+   "description_en": "Live translator: listens and translates as you go (in the terminal: line by line)."
   },
   {
    "id": "discord",
@@ -153,6 +189,27 @@
    "icon": "bubble.left.and.bubble.right",
    "author": "evilesp",
    "path": "native/discord",
+   "files": [],
+   "native": true,
+   "builds": [
+    "36-intel",
+    "36-main",
+    "37-intel",
+    "37-main",
+    "38-intel",
+    "38-main",
+    "39-intel",
+    "39-main"
+   ]
+  },
+  {
+   "id": "telegram",
+   "name": "Telegram bot",
+   "description": "Twój model odpowiada na wiadomości w Telegramie. Działa, dopóki LocalMind jest włączony.",
+   "version": "1.0.0",
+   "icon": "paperplane",
+   "author": "evilesp",
+   "path": "native/telegram",
    "files": [],
    "native": true,
    "builds": [
@@ -177,27 +234,6 @@
    "files": [],
    "native": true,
    "builds": [
-    "39-intel",
-    "39-main"
-   ]
-  },
-  {
-   "id": "telegram",
-   "name": "Telegram bot",
-   "description": "Twój model odpowiada na wiadomości w Telegramie. Działa, dopóki LocalMind jest włączony.",
-   "version": "1.0.0",
-   "icon": "paperplane",
-   "author": "evilesp",
-   "path": "native/telegram",
-   "files": [],
-   "native": true,
-   "builds": [
-    "36-intel",
-    "36-main",
-    "37-intel",
-    "37-main",
-    "38-intel",
-    "38-main",
     "39-intel",
     "39-main"
    ]

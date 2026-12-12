@@ -5,5 +5,7 @@
   "icon": "timer",
   "author": "evilesp",
   "description": "Licznik pracy i przerw (25/5) z powiadomieniami i dzisiejszym licznikiem sesji.",
-  "entry": "index.html"
+  "entry": "index.html",
+  "cli": "cli.js",
+  "description_en": "Work and break timer (25/5) with notifications."
 }

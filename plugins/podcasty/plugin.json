@@ -6,11 +6,38 @@
   "author": "evilesp",
   "description": "Wyszukiwarka i odtwarzacz podcastów: subskrypcje, odcinki, prędkość, wznawianie od miejsca, streszczenie odcinka przez AI. AI może też szukać podcastów.",
   "entry": "index.html",
-  "engine": { "command": "python3", "args": ["engine.py"] },
+  "engine": {
+    "command": "python3",
+    "args": [
+      "engine.py"
+    ]
+  },
   "tools": [
-    { "name": "podcast_search", "description": "Searches podcasts by name or topic (Apple Podcasts directory). Returns title, author and feed URL.", "method": "search", "params": [
-      { "name": "term", "type": "string", "description": "Search phrase" } ] },
-    { "name": "podcast_episodes", "description": "Lists the latest episodes of a podcast given its RSS feed URL (title, date, duration, short description).", "method": "episodes", "params": [
-      { "name": "feed", "type": "string", "description": "RSS feed URL from podcast_search" } ] }
-  ]
+    {
+      "name": "podcast_search",
+      "description": "Searches podcasts by name or topic (Apple Podcasts directory). Returns title, author and feed URL.",
+      "method": "search",
+      "params": [
+        {
+          "name": "term",
+          "type": "string",
+          "description": "Search phrase"
+        }
+      ]
+    },
+    {
+      "name": "podcast_episodes",
+      "description": "Lists the latest episodes of a podcast given its RSS feed URL (title, date, duration, short description).",
+      "method": "episodes",
+      "params": [
+        {
+          "name": "feed",
+          "type": "string",
+          "description": "RSS feed URL from podcast_search"
+        }
+      ]
+    }
+  ],
+  "cli": "cli.js",
+  "description_en": "Podcast search and player: subscriptions, episodes, AI summaries. The AI can search podcasts too."
 }

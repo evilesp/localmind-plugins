@@ -52,3 +52,7 @@ cd PluginsRepo && git push
 ```
 
 Do testów bez GitHuba: `-pluginCatalogBase http://127.0.0.1:8950` (argument uruchomienia) wskazuje własny serwer z tym samym układem plików.
+
+## LocalMind CLI
+
+Wtyczki działają też w [LocalMind CLI](https://github.com/evilesp/localmind-cli): `/plugin install <id>`. Wersję terminalową daje plik `cli.js` obok `plugin.json` (eksportuje `register(api)`), a narzędzia z manifestu działają przez ten sam silnik co w aplikacji.

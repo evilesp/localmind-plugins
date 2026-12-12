@@ -5,21 +5,100 @@
   "icon": "calendar.badge.clock",
   "author": "evilesp",
   "description": "Nowe narzędzia dla AI: dodawanie i odczyt wydarzeń z Kalendarza oraz przypomnień z aplikacji Przypomnienia. Bez własnego okna.",
-  "engine": { "command": "python3", "args": ["engine.py"] },
+  "engine": {
+    "command": "python3",
+    "args": [
+      "engine.py"
+    ]
+  },
   "tools": [
-    { "name": "add_reminder", "description": "Adds a reminder to the Reminders app. 'when' is optional, format YYYY-MM-DD HH:MM (24h, local time).", "params": [
-      { "name": "title", "type": "string", "description": "What to remind about" },
-      { "name": "when", "type": "string", "description": "Due date and time, YYYY-MM-DD HH:MM", "required": false },
-      { "name": "list", "type": "string", "description": "Reminders list name (default list if omitted)", "required": false } ] },
-    { "name": "list_reminders", "description": "Lists open (not completed) reminders, optionally from one list.", "params": [
-      { "name": "list", "type": "string", "description": "Reminders list name", "required": false } ] },
-    { "name": "add_event", "description": "Adds an event to the Calendar app. Times are local, format YYYY-MM-DD HH:MM. The end defaults to one hour after the start.", "params": [
-      { "name": "title", "type": "string", "description": "Event title" },
-      { "name": "start", "type": "string", "description": "Start, YYYY-MM-DD HH:MM" },
-      { "name": "end", "type": "string", "description": "End, YYYY-MM-DD HH:MM", "required": false },
-      { "name": "calendar", "type": "string", "description": "Calendar name (first writable calendar if omitted)", "required": false },
-      { "name": "notes", "type": "string", "description": "Event notes", "required": false } ] },
-    { "name": "list_events", "description": "Lists calendar events in the next N days (default 7).", "params": [
-      { "name": "days", "type": "number", "description": "How many days ahead, 1-60", "required": false } ] }
-  ]
+    {
+      "name": "add_reminder",
+      "description": "Adds a reminder to the Reminders app. 'when' is optional, format YYYY-MM-DD HH:MM (24h, local time).",
+      "params": [
+        {
+          "name": "title",
+          "type": "string",
+          "description": "What to remind about"
+        },
+        {
+          "name": "when",
+          "type": "string",
+          "description": "Due date and time, YYYY-MM-DD HH:MM",
+          "required": false
+        },
+        {
+          "name": "list",
+          "type": "string",
+          "description": "Reminders list name (default list if omitted)",
+          "required": false
+        }
+      ],
+      "confirm": true
+    },
+    {
+      "name": "list_reminders",
+      "description": "Lists open (not completed) reminders, optionally from one list.",
+      "params": [
+        {
+          "name": "list",
+          "type": "string",
+          "description": "Reminders list name",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "add_event",
+      "description": "Adds an event to the Calendar app. Times are local, format YYYY-MM-DD HH:MM. The end defaults to one hour after the start.",
+      "params": [
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Event title"
+        },
+        {
+          "name": "start",
+          "type": "string",
+          "description": "Start, YYYY-MM-DD HH:MM"
+        },
+        {
+          "name": "end",
+          "type": "string",
+          "description": "End, YYYY-MM-DD HH:MM",
+          "required": false
+        },
+        {
+          "name": "calendar",
+          "type": "string",
+          "description": "Calendar name (first writable calendar if omitted)",
+          "required": false
+        },
+        {
+          "name": "notes",
+          "type": "string",
+          "description": "Event notes",
+          "required": false
+        }
+      ],
+      "confirm": true
+    },
+    {
+      "name": "list_events",
+      "description": "Lists calendar events in the next N days (default 7).",
+      "params": [
+        {
+          "name": "days",
+          "type": "number",
+          "description": "How many days ahead, 1-60",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "cli": "cli.js",
+  "platforms": [
+    "darwin"
+  ],
+  "description_en": "AI tools: add and read Calendar events and Reminders."
 }

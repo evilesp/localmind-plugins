@@ -6,8 +6,21 @@
   "author": "evilesp",
   "description": "Obciążenie procesora, pamięć, dysk i czas pracy Maca na żywo. AI może zapytać o stan komputera.",
   "entry": "index.html",
-  "engine": { "command": "zsh", "args": ["engine.sh"] },
+  "engine": {
+    "command": "zsh",
+    "args": [
+      "engine.sh"
+    ]
+  },
   "tools": [
-    { "name": "system_stats", "description": "Returns the current CPU load, memory use, disk use and uptime of this Mac.", "method": "stats", "params": [] }
-  ]
+    {
+      "name": "system_stats",
+      "description": "Returns the current CPU load, memory use, disk use and uptime of this Mac.",
+      "method": "stats",
+      "params": []
+    }
+  ],
+  "cli": "cli.js",
+  "cliEngine": false,
+  "description_en": "CPU load, memory, disk and uptime; the AI can check them too."
 }

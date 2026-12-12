@@ -18,29 +18,35 @@
       "label": "Serwer",
       "type": "text",
       "default": "https://matrix.org",
-      "help": "Adres serwera konta bota, np. https://matrix.org"
+      "help": "Adres serwera konta bota, np. https://matrix.org",
+      "label_en": "Server"
     },
     {
       "key": "token",
       "label": "Token dostępu bota",
       "type": "secret",
-      "help": "Element → Ustawienia → Pomoc i informacje → Zaawansowane → Token dostępu konta bota."
+      "help": "Element → Ustawienia → Pomoc i informacje → Zaawansowane → Token dostępu konta bota.",
+      "label_en": "Bot access token"
     },
     {
       "key": "allowed",
       "label": "Dozwolone konta",
       "type": "text",
-      "help": "Po przecinku, np. @ala:matrix.org. Bot odpowiada tylko tym osobom i sam przyjmuje ich zaproszenia. Napisz „!id”, a poda Twoje konto."
+      "help": "Po przecinku, np. @ala:matrix.org. Bot odpowiada tylko tym osobom i sam przyjmuje ich zaproszenia. Napisz „!id”, a poda Twoje konto.",
+      "label_en": "Allowed accounts"
     },
     {
       "key": "everyone",
       "label": "Odpisuj każdemu",
       "type": "toggle",
       "default": "false",
-      "help": "Bot odpowiada każdemu, kto napisze lub zaprosi go do pokoju (do 10 wiadomości na minutę od osoby). Styl, wulgarność i multimedia ustawisz niżej."
+      "help": "Bot odpowiada każdemu, kto napisze lub zaprosi go do pokoju (do 10 wiadomości na minutę od osoby). Styl, wulgarność i multimedia ustawisz niżej.",
+      "label_en": "Reply to everyone"
     }
   ],
   "permissions": [
     "ask"
-  ]
+  ],
+  "cli": "cli.js",
+  "description_en": "Your model answers Matrix messages (a bot account on any server, e.g. matrix.org). Unencrypted rooms."
 }

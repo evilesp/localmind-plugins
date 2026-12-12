@@ -8,5 +8,7 @@
   "entry": "index.html",
   "permissions": [
     "listen"
-  ]
+  ],
+  "cli": "cli.js",
+  "description_en": "Live translator: listens and translates as you go (in the terminal: line by line)."
 }

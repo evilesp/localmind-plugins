@@ -17,24 +17,32 @@
       "key": "allowed",
       "label": "Numery i adresy, którym odpisuję",
       "type": "text",
-      "help": "Po przecinku, np. +48600100200, ania@example.com. Bot odpowiada tylko tym osobom w rozmowach 1 na 1. Napisz do siebie z innego numeru „/id”, a bot poda dokładny identyfikator nadawcy."
+      "help": "Po przecinku, np. +48600100200, ania@example.com. Bot odpowiada tylko tym osobom w rozmowach 1 na 1. Napisz do siebie z innego numeru „/id”, a bot poda dokładny identyfikator nadawcy.",
+      "label_en": "Numbers and addresses I reply to"
     },
     {
       "key": "everyone",
       "label": "Odpisuj każdemu",
       "type": "toggle",
       "default": "false",
-      "help": "Bot odpowiada każdej osobie, która napisze do Ciebie w rozmowie 1 na 1 (do 10 wiadomości na minutę od osoby). Odpowiedzi wychodzą z Twojego konta iMessage — włączaj świadomie."
+      "help": "Bot odpowiada każdej osobie, która napisze do Ciebie w rozmowie 1 na 1 (do 10 wiadomości na minutę od osoby). Odpowiedzi wychodzą z Twojego konta iMessage — włączaj świadomie.",
+      "label_en": "Reply to everyone"
     },
     {
       "key": "yield",
       "label": "Nie odpisuj, gdy sam piszesz",
       "type": "toggle",
       "default": "true",
-      "help": "Jeśli w ciągu ostatnich 5 minut sam napisałeś w tej rozmowie (na Macu lub iPhonie), bot się nie wtrąca."
+      "help": "Jeśli w ciągu ostatnich 5 minut sam napisałeś w tej rozmowie (na Macu lub iPhonie), bot się nie wtrąca.",
+      "label_en": "Stay quiet while I am typing"
     }
   ],
   "permissions": [
     "ask"
-  ]
+  ],
+  "cli": "cli.js",
+  "platforms": [
+    "darwin"
+  ],
+  "description_en": "Your model replies to iMessage (and SMS via iPhone) from the Messages app on this Mac, like a person: your style, photos, voice notes, files."
 }

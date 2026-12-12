@@ -5,5 +5,7 @@
   "icon": "note.text",
   "author": "evilesp",
   "description": "Szybki notatnik zapisywany na tym Macu, z przyciskami AI: streść, popraw styl, wyciągnij zadania.",
-  "entry": "index.html"
+  "entry": "index.html",
+  "cli": "cli.js",
+  "description_en": "A quick notepad stored on this computer, with AI: summarise, improve, extract tasks."
 }

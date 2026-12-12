@@ -17,23 +17,28 @@
       "key": "token",
       "label": "Token bota (xoxb-…)",
       "type": "secret",
-      "help": "api.slack.com/apps → Twoja aplikacja → OAuth & Permissions. Zakresy: im:history, im:read, chat:write, users:read. Zainstaluj aplikację w swoim workspace."
+      "help": "api.slack.com/apps → Twoja aplikacja → OAuth & Permissions. Zakresy: im:history, im:read, chat:write, users:read. Zainstaluj aplikację w swoim workspace.",
+      "label_en": "Bot token (xoxb-…)"
     },
     {
       "key": "allowed",
       "label": "ID użytkowników Slacka",
       "type": "text",
-      "help": "Po przecinku, np. U01ABC23DEF. Bot odpowiada tylko tym osobom. Napisz do bota „/id”, a poda Twoje ID."
+      "help": "Po przecinku, np. U01ABC23DEF. Bot odpowiada tylko tym osobom. Napisz do bota „/id”, a poda Twoje ID.",
+      "label_en": "Slack user IDs"
     },
     {
       "key": "everyone",
       "label": "Odpisuj każdemu",
       "type": "toggle",
       "default": "false",
-      "help": "Bot odpowiada każdemu, kto napisze do niego prywatnie (do 10 wiadomości na minutę od osoby). Wysyłanie plików wymaga uprawnienia files:write."
+      "help": "Bot odpowiada każdemu, kto napisze do niego prywatnie (do 10 wiadomości na minutę od osoby). Wysyłanie plików wymaga uprawnienia files:write.",
+      "label_en": "Reply to everyone"
     }
   ],
   "permissions": [
     "ask"
-  ]
+  ],
+  "cli": "cli.js",
+  "description_en": "Your model answers direct messages in Slack (a Slack app with a bot token)."
 }
