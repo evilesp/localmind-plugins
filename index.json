@@ -144,7 +144,9 @@
     "36-intel",
     "36-main",
     "37-intel",
-    "37-main"
+    "37-main",
+    "38-intel",
+    "38-main"
    ]
   },
   {
@@ -161,7 +163,9 @@
     "36-intel",
     "36-main",
     "37-intel",
-    "37-main"
+    "37-main",
+    "38-intel",
+    "38-main"
    ]
   },
   {
@@ -178,7 +182,9 @@
     "36-intel",
     "36-main",
     "37-intel",
-    "37-main"
+    "37-main",
+    "38-intel",
+    "38-main"
    ]
   }
  ],
