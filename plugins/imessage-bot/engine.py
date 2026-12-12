@@ -10,6 +10,7 @@ YIELD = os.environ.get("LM_SETTING_YIELD", "true").lower() != "false"
 DB = os.path.expanduser(os.environ.get("LM_IMESSAGE_DB", "~/Library/Messages/chat.db"))
 OSASCRIPT = os.environ.get("LM_IMESSAGE_OSASCRIPT", "osascript")
 POLL = float(os.environ.get("LM_IMESSAGE_POLL", "2"))
+BURST_WAIT = float(os.environ.get("LM_IMESSAGE_BURST", "3"))   # tyle sekund czekamy na dosłane wiadomości
 APPLE_EPOCH = 978307200
 HITS = {}
 OUT = threading.Lock()
@@ -38,12 +39,12 @@ def set_status(s):
     event("status", {"status": s})
 
 
-def host_reply(key, text, timeout=280):
+def host_reply(key, text, timeout=280, context=None):
     hid = str(time.time_ns())
     ev = threading.Event(); box = {}
     with PLOCK:
         PENDING[hid] = (ev, box)
-    send({"host": "reply", "hid": hid, "params": {"key": key, "text": text}})
+    send({"host": "reply", "hid": hid, "params": {"key": key, "text": text, "context": context or []}})
     if not ev.wait(timeout):
         return [{"kind": "text", "text": "Przekroczono czas odpowiedzi.", "pause": 0}]
     if box.get("error"):
@@ -117,6 +118,44 @@ LEFT JOIN chat c ON c.ROWID = j.chat_id
 WHERE m.ROWID > ? AND m.is_from_me = 0 AND m.item_type = 0
 ORDER BY m.ROWID
 """
+
+
+SKIP = set()   # wiadomości już zebrane do wcześniejszej odpowiedzi (seria wiadomości pod rząd)
+
+
+def msg_text(r):
+    t = (r["text"] or decode_body(r["body"]) or "").replace("￼", "").strip()
+    if not t and r["att"]:
+        t = "[załącznik]"
+    return t
+
+
+def history(c, chat, before, limit=24):
+    """Ostatnie wiadomości tej rozmowy (przed bieżącą) — z nich model widzi prawdziwy przebieg i Twój styl pisania."""
+    rows = c.execute("SELECT m.ROWID AS rid, m.text AS text, m.attributedBody AS body, m.is_from_me AS me, m.cache_has_attachments AS att "
+                     "FROM message m JOIN chat_message_join j ON j.message_id = m.ROWID "
+                     "WHERE j.chat_id = ? AND m.ROWID < ? AND m.item_type = 0 ORDER BY m.ROWID DESC LIMIT ?", (chat, before, limit)).fetchall()
+    out = []
+    for x in reversed(rows):
+        t = msg_text(x)
+        if t:
+            out.append({"me": bool(x["me"]), "text": t[:1200]})
+    return out
+
+
+def burst(c, chat, rid):
+    """Wiadomości, które rozmówca dosłał tuż po tej (w ciągu kilku sekund) — odpowiadamy na całość naraz."""
+    time.sleep(BURST_WAIT)
+    rows = c.execute("SELECT m.ROWID AS rid, m.text AS text, m.attributedBody AS body, m.cache_has_attachments AS att "
+                     "FROM message m JOIN chat_message_join j ON j.message_id = m.ROWID "
+                     "WHERE j.chat_id = ? AND m.ROWID > ? AND m.is_from_me = 0 AND m.item_type = 0 ORDER BY m.ROWID", (chat, rid)).fetchall()
+    extra = []
+    for x in rows:
+        t = msg_text(x)
+        SKIP.add(x["rid"])
+        if t:
+            extra.append(t)
+    return extra
 
 
 def i_wrote_recently(c, chat):
@@ -227,7 +266,12 @@ def handle_message(c, r):
         return
     if YIELD and chat is not None and i_wrote_recently(c, chat):
         log_activity(False, "bot", "(pomijam — sam piszesz w tej rozmowie)"); return
-    deliver(guid, handle, host_reply("imessage:" + norm(handle), text))
+    ctx = history(c, chat, r["rid"]) if chat is not None else []
+    if chat is not None and BURST_WAIT > 0:
+        more = burst(c, chat, r["rid"])
+        if more:
+            text = text + "\n" + "\n".join(more)
+    deliver(guid, handle, host_reply("imessage:" + norm(handle), text, context=ctx))
 
 
 def poll():
@@ -247,7 +291,7 @@ def poll():
             seen = set()
             for r in rows:
                 last = max(last, r["rid"])
-                if r["rid"] in seen:
+                if r["rid"] in seen or r["rid"] in SKIP:
                     continue
                 seen.add(r["rid"])
                 try:

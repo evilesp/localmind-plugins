@@ -1,7 +1,7 @@
 {
   "id": "imessage-bot",
   "name": "iMessage",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "icon": "message.fill",
   "author": "evilesp",
   "description": "Twój model odpisuje na iMessage (i SMS-y przez iPhone'a) z aplikacji Wiadomości na tym Macu — jak człowiek: Twoim stylem, ze zdjęciami, głosówkami, plikami. Odbiera z bazy Wiadomości, wysyła przez aplikację Wiadomości. Działa, dopóki LocalMind jest włączony.",
