@@ -1,37 +1,228 @@
 <!doctype html>
 <html lang="pl"><head><meta charset="utf-8"><title>Monitor systemu</title>
 <style>
-  body { padding:22px; }
-  h2 { margin:0 0 16px; font-size:15px; font-weight:600; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; max-width:900px; }
-  .card { background:var(--lm-card); border-radius:16px; padding:16px; }
-  .card .k { color:var(--lm-muted); font-size:12px; margin-bottom:6px; }
-  .card .v { font-size:26px; font-weight:600; font-variant-numeric:tabular-nums; }
-  .bar { height:7px; background:var(--lm-line); border-radius:5px; margin-top:12px; overflow:hidden; }
-  .bar i { display:block; height:100%; width:0; background:var(--lm-accent); border-radius:5px; transition:width .5s; }
-  .sub { color:var(--lm-muted); font-size:12px; margin-top:8px; }
-  #err { color:#e5484d; margin-top:14px; }
+  * { box-sizing:border-box; }
+  body { padding:20px 22px 30px; }
+  .wrap { max-width:1060px; margin:0 auto; }
+  header { display:flex; align-items:flex-end; gap:14px; flex-wrap:wrap; margin-bottom:16px; }
+  header h2 { margin:0; font-size:20px; font-weight:650; letter-spacing:-.01em; }
+  header p { margin:3px 0 0; color:var(--lm-muted); font-size:12px; }
+  .tools { margin-left:auto; display:flex; gap:8px; align-items:center; }
+  .seg { display:inline-flex; background:var(--lm-card); border-radius:10px; padding:2px; }
+  .seg button, .btn { border:0; background:transparent; padding:4px 10px; border-radius:8px; font-size:12px; color:var(--lm-muted); cursor:pointer; }
+  .seg button.on { background:var(--lm-bg); color:var(--lm-text); box-shadow:0 1px 3px rgba(0,0,0,.18); }
+  .btn { background:var(--lm-card); padding:6px 12px; }
+  .btn:hover, .seg button:hover { color:var(--lm-text); }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); margin-bottom:12px; }
+  .wide { grid-template-columns:repeat(auto-fit,minmax(264px,1fr)); }
+  .card { background:var(--lm-card); border-radius:14px; padding:14px 16px; min-width:0; }
+  .k { display:flex; justify-content:space-between; gap:8px; color:var(--lm-muted); font-size:12px; }
+  .v { font-size:28px; font-weight:650; font-variant-numeric:tabular-nums; letter-spacing:-.02em; margin:2px 0 6px; }
+  .v small { font-size:14px; font-weight:500; color:var(--lm-muted); margin-left:2px; }
+  .sub { color:var(--lm-muted); font-size:12px; font-variant-numeric:tabular-nums; margin-top:8px; min-height:15px; }
+  svg { display:block; width:100%; height:46px; }
+  svg path.line { fill:none; stroke:var(--lm-accent); stroke-width:1.6; vector-effect:non-scaling-stroke; stroke-linejoin:round; }
+  svg path.area { fill:var(--lm-accent); opacity:.13; stroke:none; }
+  svg path.line.alt { stroke:var(--lm-muted); }
+  .bar { height:9px; background:var(--lm-line); border-radius:5px; overflow:hidden; display:flex; gap:1px; }
+  .bar i { display:block; height:100%; background:var(--lm-accent); transition:width .5s ease; }
+  .warn .v, .warn .bar i { color:#e8a33d; }
+  .warn .bar i { background:#e8a33d; }
+  .bad .v { color:#e5484d; }
+  .bad .bar i { background:#e5484d; }
+  .legend { display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:10px; font-size:12px; color:var(--lm-muted); font-variant-numeric:tabular-nums; }
+  .legend span::before { content:""; display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:5px; background:var(--c); }
+  .pill { padding:1px 8px; border-radius:99px; background:var(--lm-line); color:var(--lm-text); font-size:11px; }
+  .pill.warn { background:rgba(232,163,61,.25); } .pill.bad { background:rgba(229,72,77,.28); }
+  .rates { display:flex; gap:22px; } .rates .v { font-size:22px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+  th { text-align:right; font-weight:500; font-size:11px; color:var(--lm-muted); padding:8px 0 4px; }
+  th:first-child, td:first-child { text-align:left; }
+  td { text-align:right; padding:5px 0; border-top:1px solid var(--lm-line); white-space:nowrap; }
+  td:first-child { width:99%; max-width:0; overflow:hidden; text-overflow:ellipsis; padding-right:12px; }
+  td + td, th + th { padding-left:18px; }
+  td .meter { display:inline-block; width:64px; height:5px; border-radius:3px; background:var(--lm-line); margin-right:8px; vertical-align:middle; overflow:hidden; }
+  td .meter i { display:block; height:100%; background:var(--lm-accent); }
+  #err { color:#e5484d; margin-top:14px; font-size:13px; }
 </style></head>
 <body>
-  <h2>Ten Mac na żywo</h2>
+<div class="wrap">
+  <header>
+    <div><h2 id="chip">Mac</h2><p id="about"></p></div>
+    <div class="tools">
+      <div class="seg" id="speed"><button data-s="1">1 s</button><button data-s="2" class="on">2 s</button><button data-s="5">5 s</button></div>
+      <button class="btn" id="pause"></button>
+    </div>
+  </header>
+
   <div class="grid">
-    <div class="card"><div class="k">Procesor</div><div class="v" id="cpu">—</div><div class="bar"><i id="cpub"></i></div><div class="sub" id="cpus"></div></div>
-    <div class="card"><div class="k">Pamięć</div><div class="v" id="mem">—</div><div class="bar"><i id="memb"></i></div><div class="sub" id="mems"></div></div>
-    <div class="card"><div class="k">Dysk</div><div class="v" id="disk">—</div><div class="bar"><i id="diskb"></i></div><div class="sub" id="disks"></div></div>
-    <div class="card"><div class="k">Czas pracy</div><div class="v" id="up">—</div></div>
+    <div class="card" id="cCpu"><div class="k"><span data-t="cpu"></span><span id="load"></span></div><div class="v" id="cpu">—</div><svg id="gCpu" viewBox="0 0 100 40" preserveAspectRatio="none"></svg><div class="sub" id="cpus"></div></div>
+    <div class="card" id="cGpu"><div class="k"><span data-t="gpu"></span></div><div class="v" id="gpu">—</div><svg id="gGpu" viewBox="0 0 100 40" preserveAspectRatio="none"></svg><div class="sub" id="gpus"></div></div>
+    <div class="card" id="cMem"><div class="k"><span data-t="memory"></span><span class="pill" id="pressure"></span></div><div class="v" id="mem">—</div><svg id="gMem" viewBox="0 0 100 40" preserveAspectRatio="none"></svg><div class="sub" id="mems"></div></div>
+    <div class="card" id="cDisk"><div class="k"><span data-t="disk"></span></div><div class="v" id="disk">—</div><div style="height:46px;display:flex;align-items:flex-end"><div class="bar" style="width:100%"><i id="diskb" style="width:0"></i></div></div><div class="sub" id="disks"></div></div>
+  </div>
+
+  <div class="grid wide">
+    <div class="card">
+      <div class="k"><span data-t="breakdown"></span><span id="swap"></span></div>
+      <div class="bar" style="margin-top:14px;height:12px" id="parts"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="card">
+      <div class="k"><span data-t="network"></span></div>
+      <div class="rates"><div><div class="v" id="down">—</div></div><div><div class="v" id="upl" style="color:var(--lm-muted)">—</div></div></div>
+      <svg id="gNet" viewBox="0 0 100 40" preserveAspectRatio="none"></svg>
+    </div>
+    <div class="card" id="cBat" hidden>
+      <div class="k"><span data-t="battery"></span><span id="bstate"></span></div>
+      <div class="v" id="bat">—</div>
+      <div class="bar"><i id="batb" style="width:0"></i></div>
+      <div class="sub" id="bats"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="k" style="align-items:center"><span data-t="processes"></span>
+      <div class="seg" id="sort"><button data-k="byCpu" class="on" data-t="cpu"></button><button data-k="byMem" data-t="memory"></button></div></div>
+    <table><thead><tr><th data-t="name"></th><th data-t="cpuCol"></th><th data-t="memCol"></th></tr></thead><tbody id="procs"></tbody></table>
   </div>
   <div id="err"></div>
+</div>
 <script>
-const $ = id => document.getElementById(id), gb = b => (b/1073741824).toFixed(1)+' GB';
-async function refresh(){
-  try {
-    const s = await window.localmind.engine('stats'); $('err').textContent = '';
-    const cpu = Math.min(100, s.load / s.cores * 100); $('cpu').textContent = cpu.toFixed(0)+'%'; $('cpub').style.width = cpu+'%'; $('cpus').textContent = 'obciążenie '+s.load+' · rdzenie '+s.cores;
-    const m = s.memUsed / s.memTotal * 100; $('mem').textContent = m.toFixed(0)+'%'; $('memb').style.width = m+'%'; $('mems').textContent = gb(s.memUsed)+' z '+gb(s.memTotal);
-    const d = s.diskUsed / s.diskTotal * 100; $('disk').textContent = d.toFixed(0)+'%'; $('diskb').style.width = d+'%'; $('disks').textContent = gb(s.diskUsed)+' z '+gb(s.diskTotal);
-    const u = s.uptime, days = Math.floor(u/86400), h = Math.floor(u%86400/3600), mi = Math.floor(u%3600/60);
-    $('up').textContent = (days?days+' d ':'')+h+' g '+mi+' min';
-  } catch (e) { $('err').textContent = 'Silnik nie odpowiada: ' + e; }
+const lang = (window.localmind && window.localmind.lang) === 'en' ? 'en' : 'pl';
+document.documentElement.lang = lang;
+const T = {
+  pl: { cpu:'Procesor', gpu:'Grafika', memory:'Pamięć', disk:'Dysk', breakdown:'Skład pamięci', network:'Sieć', battery:'Bateria', processes:'Procesy', name:'Nazwa', cpuCol:'Procesor', memCol:'Pamięć',
+        pause:'Wstrzymaj', resume:'Wznów', load:'obciążenie', cores:'rdzeni', perf:'wydajnych', eff:'oszczędnych', system:'system', user:'aplikacje', of:'z', free:'wolne', up:'działa od',
+        app:'Aplikacje', wired:'Zarezerwowana', compressed:'Skompresowana', cached:'Pliki w pamięci', freeMem:'Wolna', swap:'plik wymiany', low:'w normie', mid:'ciasno', high:'brakuje',
+        gpuMem:'pamięci grafiki', noGpu:'brak odczytu', charging:'ładuje się', discharging:'na baterii', charged:'naładowana', idle:'zasilacz', cycles:'cykli', health:'kondycja', left:'zostało',
+        engine:'Silnik nie odpowiada: ', d:'d', h:'g', min:'min' },
+  en: { cpu:'CPU', gpu:'GPU', memory:'Memory', disk:'Disk', breakdown:'Memory breakdown', network:'Network', battery:'Battery', processes:'Processes', name:'Name', cpuCol:'CPU', memCol:'Memory',
+        pause:'Pause', resume:'Resume', load:'load', cores:'cores', perf:'performance', eff:'efficiency', system:'system', user:'apps', of:'of', free:'free', up:'up',
+        app:'App memory', wired:'Wired', compressed:'Compressed', cached:'Cached files', freeMem:'Free', swap:'swap', low:'normal', mid:'tight', high:'critical',
+        gpuMem:'graphics memory', noGpu:'not available', charging:'charging', discharging:'on battery', charged:'charged', idle:'on power', cycles:'cycles', health:'health', left:'left',
+        engine:'The engine is not responding: ', d:'d', h:'h', min:'min' }
+}[lang];
+const $ = (id) => document.getElementById(id);
+document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = T[e.dataset.t]; });
+
+const KEEP = 90;
+const history = { cpu: [], gpu: [], mem: [], rx: [], tx: [] };
+let speed = 2, paused = false, sortKey = 'byCpu', last = null, info = null, prevNet = null, timer = null;
+
+const bytes = (b) => b >= 1e9 ? (b / 1073741824).toFixed(1) + ' GB' : b >= 1e6 ? (b / 1048576).toFixed(0) + ' MB' : (b / 1024).toFixed(0) + ' KB';
+const rate = (b) => b >= 1048576 ? (b / 1048576).toFixed(1) + ' <small>MB/s</small>' : (b / 1024).toFixed(0) + ' <small>KB/s</small>';
+const pct = (v) => Math.round(v) + '<small>%</small>';
+const push = (k, v) => { history[k].push(v); if (history[k].length > KEEP) history[k].shift(); };
+const level = (el, v, warn, bad) => { el.classList.toggle('warn', v >= warn && v < bad); el.classList.toggle('bad', v >= bad); };
+
+// wykres: linia z delikatnym wypełnieniem; najnowsza próbka przy prawej krawędzi
+function path(values, max) {
+  if (values.length < 2) return '';
+  const step = 100 / (KEEP - 1), from = 100 - step * (values.length - 1);
+  return values.map((v, i) => `${i ? 'L' : 'M'}${(from + step * i).toFixed(2)},${(39 - Math.min(1, v / max) * 37).toFixed(2)}`).join('');
 }
-refresh(); setInterval(refresh, 3000);
+function chart(svg, series, max) {
+  svg.innerHTML = series.map((v, i) => {
+    const d = path(v, max);
+    if (!d) return '';
+    return (i ? '' : `<path class="area" d="${d}L100,40L${(100 - (100 / (KEEP - 1)) * (v.length - 1)).toFixed(2)},40Z"/>`) + `<path class="line${i ? ' alt' : ''}" d="${d}"/>`;
+  }).join('');
+}
+
+function about(s) {
+  const u = s.uptime, days = Math.floor(u / 86400), h = Math.floor(u % 86400 / 3600), min = Math.floor(u % 3600 / 60);
+  const parts = [];
+  if (info) {
+    parts.push(info.perf ? `${info.perf} ${T.perf} + ${info.eff} ${T.eff} ${T.cores}` : `${info.cores} ${T.cores}`);
+    parts.push(bytes(info.memTotal), `macOS ${info.os}`);
+  }
+  parts.push(`${T.up} ${days ? days + ' ' + T.d + ' ' : ''}${h} ${T.h} ${min} ${T.min}`);
+  $('about').textContent = parts.join(' · ');
+}
+
+function table() {
+  if (!last) return;
+  const rows = last[sortKey] || [], max = Math.max(1, ...rows.map((r) => sortKey === 'byCpu' ? r[1] : r[2]));
+  const body = $('procs');
+  body.replaceChildren(...rows.map(([pid, cpu, rss, name]) => {
+    const tr = document.createElement('tr');
+    const n = document.createElement('td'); n.textContent = name; n.title = `${name} · PID ${pid}`;
+    const c = document.createElement('td'), m = document.createElement('td');
+    const meter = (v) => `<span class="meter"><i style="width:${Math.min(100, v / max * 100)}%"></i></span>`;
+    c.innerHTML = (sortKey === 'byCpu' ? meter(cpu) : '') + cpu.toFixed(1) + '%';
+    m.innerHTML = (sortKey === 'byMem' ? meter(rss) : '') + bytes(rss);
+    tr.append(n, c, m);
+    return tr;
+  }));
+}
+
+function show(s) {
+  last = s;
+  about(s);
+  const cpu = Math.min(100, s.cpu.user + s.cpu.system);
+  push('cpu', cpu); $('cpu').innerHTML = pct(cpu); level($('cCpu'), cpu, 75, 92); chart($('gCpu'), [history.cpu], 100);
+  $('load').textContent = `${T.load} ${s.cpu.load[0].toFixed(2)}`;
+  $('cpus').textContent = `${T.user} ${s.cpu.user}% · ${T.system} ${s.cpu.system}%`;
+
+  if (s.gpu) { push('gpu', s.gpu.util); $('gpu').innerHTML = pct(s.gpu.util); chart($('gGpu'), [history.gpu], 100); $('gpus').textContent = `${bytes(s.gpu.memory)} ${T.gpuMem}`; }
+  else { $('gpu').textContent = '—'; $('gpus').textContent = T.noGpu; }
+
+  const m = s.mem, memPct = m.used / m.total * 100;
+  push('mem', memPct); $('mem').innerHTML = pct(memPct); chart($('gMem'), [history.mem], 100);
+  $('mems').textContent = `${bytes(m.used)} ${T.of} ${bytes(m.total)}`;
+  const p = s.pressure >= 4 ? 'bad' : s.pressure >= 2 ? 'warn' : '';
+  $('pressure').className = 'pill ' + p; $('pressure').textContent = p === 'bad' ? T.high : p === 'warn' ? T.mid : T.low;
+  $('cMem').classList.toggle('warn', p === 'warn'); $('cMem').classList.toggle('bad', p === 'bad');
+
+  const mix = (v) => `color-mix(in srgb, var(--lm-accent) ${v}%, transparent)`;
+  const free = Math.max(0, m.total - m.used - m.cached);
+  const parts = [[T.app, m.app, 'var(--lm-accent)'], [T.wired, m.wired, mix(68)], [T.compressed, m.compressed, mix(44)], [T.cached, m.cached, mix(22)], [T.freeMem, free, 'var(--lm-line)']];
+  $('parts').innerHTML = parts.map(([, v, c]) => `<i style="width:${v / m.total * 100}%;background:${c}"></i>`).join('');
+  $('legend').innerHTML = parts.map(([n, v, c]) => `<span style="--c:${c}">${n} ${bytes(v)}</span>`).join('');
+  $('swap').textContent = `${T.swap}: ${bytes(s.swap)}`;
+
+  const d = s.disk.used / s.disk.total * 100;
+  $('disk').innerHTML = pct(d); $('diskb').style.width = d + '%'; level($('cDisk'), d, 85, 95);
+  $('disks').textContent = `${bytes(s.disk.total - s.disk.used)} ${T.free} · ${bytes(s.disk.total)}`;
+
+  if (prevNet && s.time > prevNet.time) {
+    const dt = s.time - prevNet.time, rx = Math.max(0, s.net.rx - prevNet.rx) / dt, tx = Math.max(0, s.net.tx - prevNet.tx) / dt;
+    push('rx', rx); push('tx', tx);
+    $('down').innerHTML = '↓ ' + rate(rx); $('upl').innerHTML = '↑ ' + rate(tx);
+    chart($('gNet'), [history.rx, history.tx], Math.max(10240, ...history.rx, ...history.tx));
+  }
+  prevNet = { ...s.net, time: s.time };
+
+  const b = s.battery;
+  $('cBat').hidden = !b;
+  if (b) {
+    $('bat').innerHTML = pct(b.percent); $('batb').style.width = b.percent + '%';
+    $('cBat').classList.toggle('bad', b.percent <= 10 && b.state === 'discharging');
+    $('bstate').textContent = T[b.state] || '';
+    $('bats').textContent = [b.time ? `${T.left} ${b.time}` : '', b.health ? `${T.health} ${b.health}%` : '', b.cycles ? `${b.cycles} ${T.cycles}` : ''].filter(Boolean).join(' · ');
+  }
+  table();
+}
+
+async function refresh() {
+  clearTimeout(timer);
+  // w tle strona nic nie mierzy — monitor sam nie ma obciążać Maca
+  if (!paused && !document.hidden) {
+    const began = Date.now();
+    try {
+      if (!info) { info = await window.localmind.engine('info'); $('chip').textContent = info.chip; }
+      show(await window.localmind.engine('stats'));
+      $('err').textContent = '';
+    } catch (e) { $('err').textContent = T.engine + e; }
+    timer = setTimeout(refresh, Math.max(200, speed * 1000 - (Date.now() - began)));
+  } else timer = setTimeout(refresh, 1000);
+}
+function pauseLabel() { $('pause').textContent = paused ? T.resume : T.pause; }
+$('pause').onclick = () => { paused = !paused; pauseLabel(); if (!paused) { prevNet = null; refresh(); } };
+for (const [id, set] of [['speed', (b) => { speed = +b.dataset.s; refresh(); }], ['sort', (b) => { sortKey = b.dataset.k; table(); }]]) {
+  $(id).onclick = (e) => { const b = e.target.closest('button'); if (!b) return; [...$(id).children].forEach((x) => x.classList.toggle('on', x === b)); set(b); };
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { prevNet = null; refresh(); } });
+pauseLabel(); refresh();
 </script></body></html>

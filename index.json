@@ -97,7 +97,7 @@
    "id": "podcasty",
    "name": "Podcasty",
    "description": "Wyszukiwarka i odtwarzacz podcastów: subskrypcje, odcinki, prędkość, wznawianie od miejsca, streszczenie odcinka przez AI. AI może też szukać podcastów.",
-   "version": "1.0.0",
+   "version": "1.1.0",
    "icon": "mic.circle",
    "author": "evilesp",
    "path": "plugins/podcasty",
@@ -149,8 +149,8 @@
   {
    "id": "system-monitor",
    "name": "Monitor systemu",
-   "description": "Obciążenie procesora, pamięć, dysk i czas pracy Maca na żywo. AI może zapytać o stan komputera.",
-   "version": "1.0.0",
+   "description": "Procesor, grafika, pamięć (ze składem i presją), dysk, sieć, bateria i najcięższe procesy na żywo, z wykresami. AI może zapytać o stan komputera.",
+   "version": "1.1.0",
    "icon": "gauge.with.dots.needle.67percent",
    "author": "evilesp",
    "path": "plugins/system-monitor",
@@ -162,7 +162,7 @@
    ],
    "engine": true,
    "cli": true,
-   "description_en": "CPU load, memory, disk and uptime; the AI can check them too."
+   "description_en": "Live CPU, GPU, memory (breakdown and pressure), disk, network, battery and the heaviest processes, with charts; the AI can check them too."
   },
   {
    "id": "tlumacz-na-zywo",
@@ -200,7 +200,9 @@
     "38-main",
     "39-intel",
     "39-main",
-    "41-main"
+    "40-main",
+    "41-main",
+    "42-main"
    ]
   },
   {
@@ -214,7 +216,9 @@
    "files": [],
    "native": true,
    "builds": [
-    "41-main"
+    "40-main",
+    "41-main",
+    "42-main"
    ]
   },
   {
@@ -236,7 +240,9 @@
     "38-main",
     "39-intel",
     "39-main",
-    "41-main"
+    "40-main",
+    "41-main",
+    "42-main"
    ]
   }
  ],

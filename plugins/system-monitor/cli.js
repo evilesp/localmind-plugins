@@ -27,9 +27,23 @@ async function stats() {
   const a = cpuTimes();
   await sleep(400);
   const b = cpuTimes();
-  return { cores: os.cpus().length, cpu: 1 - (b.idle - a.idle) / Math.max(1, b.total - a.total), memTotal: os.totalmem(), memUsed: os.totalmem() - freeMemory(), disk: disk(), uptime: os.uptime() };
+  return { cores: os.cpus().length, cpu: 1 - (b.idle - a.idle) / Math.max(1, b.total - a.total), gpu: gpu(), memTotal: os.totalmem(), memUsed: os.totalmem() - freeMemory(), disk: disk(), uptime: os.uptime(), processes: top() };
 }
 const gb = (v) => `${(v / 1073741824).toFixed(1)} GB`;
+// obciążenie grafiki (tylko macOS) i najcięższe procesy (poza Windows)
+function gpu() {
+  if (process.platform !== 'darwin') return null;
+  try { const m = execFileSync('/usr/sbin/ioreg', ['-r', '-d', '1', '-w', '0', '-c', 'IOAccelerator'], { encoding: 'utf8' }).match(/"Device Utilization %"=(\d+)/); return m ? Number(m[1]) / 100 : null; } catch { return null; }
+}
+function top() {
+  if (process.platform === 'win32') return [];
+  try {
+    const out = execFileSync('ps', ['-Ao', 'pcpu=,rss=,comm='], { encoding: 'utf8', maxBuffer: 4 << 20 });
+    return out.split('\n').map((l) => l.trim().match(/^([\d.,]+)\s+(\d+)\s+(.*)$/)).filter(Boolean)
+      .map((m) => ({ cpu: parseFloat(m[1].replace(',', '.')), memory: Number(m[2]) * 1024, name: m[3].split('/').pop() }))
+      .sort((a, b) => b.cpu - a.cpu).slice(0, 5);
+  } catch { return []; }
+}
 
 module.exports.register = (api) => {
   const { t, c, ui } = api;
@@ -37,13 +51,18 @@ module.exports.register = (api) => {
   const print = async () => {
     const s = await stats();
     ui.print(line('CPU', s.cpu, `${s.cores} ${t('rdzeni', 'cores')}`));
+    if (s.gpu !== null) ui.print(line('GPU', s.gpu, ''));
     ui.print(line('RAM', s.memUsed / s.memTotal, `${gb(s.memUsed)} / ${gb(s.memTotal)}`));
     if (s.disk) ui.print(line(t('Dysk', 'Disk'), s.disk.used / s.disk.total, `${gb(s.disk.used)} / ${gb(s.disk.total)}`));
     ui.print(c.faint(`  ${t('działa od', 'up')} ${Math.floor(s.uptime / 3600)} h ${Math.floor((s.uptime % 3600) / 60)} min`));
+    if (s.processes.length) {
+      ui.print('');
+      for (const p of s.processes) ui.print(`  ${p.name.slice(0, 28).padEnd(28)} ${c.accent(`${p.cpu.toFixed(1)}%`.padStart(7))} ${c.faint(p.memory < 1073741824 ? `${Math.round(p.memory / 1048576)} MB` : gb(p.memory))}`);
+    }
   };
-  api.command('monitor', { pl: 'Monitor systemu (CPU, RAM, dysk)', en: 'System monitor (CPU, RAM, disk)', run: print });
+  api.command('monitor', { pl: 'Monitor systemu (CPU, GPU, RAM, dysk, procesy)', en: 'System monitor (CPU, GPU, RAM, disk, processes)', run: print });
   api.tool({
-    name: 'system_stats', description: 'CPU load, memory, disk and uptime of this computer.', parameters: { type: 'object', properties: {} }, summary: () => '',
+    name: 'system_stats', description: 'CPU, GPU, memory, disk, uptime and the top processes of this computer.', parameters: { type: 'object', properties: {} }, summary: () => '',
     run: async () => { const s = await stats(); return { text: JSON.stringify(s), note: `CPU ${Math.round(s.cpu * 100)}% · RAM ${gb(s.memUsed)}/${gb(s.memTotal)}` }; },
   });
 };

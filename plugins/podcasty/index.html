@@ -70,6 +70,8 @@ async function open(s) {
 }
 async function play(e, s) {
   const au = $('au'); curEp = e; $('pl').style.display = 'flex'; $('now').textContent = e.title; au.src = e.audio;
+  // tytuł widzi sterownik w panelu bocznym i „Teraz odtwarzane” w macOS
+  if (navigator.mediaSession) navigator.mediaSession.metadata = new MediaMetadata({ title: e.title, artist: s.name, artwork: s.art ? [{ src: s.art }] : [] });
   const pos = parseFloat(await LM.get('pos:' + e.audio) || '0'); au.onloadedmetadata = () => { if (pos > 5 && pos < au.duration - 10) au.currentTime = pos; au.playbackRate = rate; au.play(); };
 }
 var rate = 1;
