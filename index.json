@@ -199,7 +199,22 @@
     "38-intel",
     "38-main",
     "39-intel",
-    "39-main"
+    "39-main",
+    "41-main"
+   ]
+  },
+  {
+   "id": "localmusic",
+   "name": "LocalMusic",
+   "description": "Odtwarzacz muzyki: Twoja biblioteka, utwory AI i muzyka z internetu z wyszukiwarką.",
+   "version": "1.4.1",
+   "icon": "music.note",
+   "author": "evilesp",
+   "path": "native/localmusic",
+   "files": [],
+   "native": true,
+   "builds": [
+    "41-main"
    ]
   },
   {
@@ -220,22 +235,8 @@
     "38-intel",
     "38-main",
     "39-intel",
-    "39-main"
-   ]
-  },
-  {
-   "id": "localmusic",
-   "name": "LocalMusic",
-   "description": "Odtwarzacz muzyki: Twoja biblioteka, utwory AI i muzyka z internetu z wyszukiwarką.",
-   "version": "1.4.0",
-   "icon": "music.note",
-   "author": "evilesp",
-   "path": "native/localmusic",
-   "files": [],
-   "native": true,
-   "builds": [
-    "39-intel",
-    "39-main"
+    "39-main",
+    "41-main"
    ]
   }
  ],
