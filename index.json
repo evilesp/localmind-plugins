@@ -202,7 +202,8 @@
     "39-main",
     "40-main",
     "41-main",
-    "42-main"
+    "42-main",
+    "43-main"
    ]
   },
   {
@@ -218,7 +219,8 @@
    "builds": [
     "40-main",
     "41-main",
-    "42-main"
+    "42-main",
+    "43-main"
    ]
   },
   {
@@ -242,7 +244,8 @@
     "39-main",
     "40-main",
     "41-main",
-    "42-main"
+    "42-main",
+    "43-main"
    ]
   }
  ],
