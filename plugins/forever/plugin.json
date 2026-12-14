@@ -1,0 +1,30 @@
+{
+  "id": "forever",
+  "name": "Praca bez końca",
+  "name_en": "Endless work",
+  "version": "1.0.0",
+  "icon": "infinity",
+  "author": "evilesp",
+  "description": "Komenda /forever: model pracuje nad celem runda po rundzie — dzieli go na setki małych kroków, robi, sprawdza, poprawia i dokłada kolejne. Kończy /stop albo Esc.",
+  "description_en": "The /forever command: the model keeps working on a goal round after round — splits it into hundreds of small steps, builds, checks, improves and adds more. /stop or Esc ends it.",
+  "commands": [
+    {
+      "name": "forever",
+      "icon": "infinity",
+      "description": "Pracuje nad celem bez końca (/stop albo Esc kończy)",
+      "description_en": "Keeps working on a goal forever (/stop or Esc ends it)",
+      "takesArgument": true,
+      "loop": {
+        "first": "[Endless work — round 1]\nGoal: {goal}\n\nYou will keep working on this goal for many rounds until the user stops you.\n1. Break the goal into a long backlog of very small, concrete steps (as many as it takes, often hundreds), grouped into stages. If you have file tools, save it to BACKLOG.md with checkboxes.\n2. Then do ONLY the first one or two steps, carefully and completely.\n3. End with two lines: what you did, and which step is next.\nNever ask whether to continue and never declare the whole work finished.",
+        "next": [
+          "[Endless work — round {round}]\nGoal: {goal}\n\nRead the backlog or your earlier notes, take the next one or two small steps and do them completely. Change small pieces, never rewrite everything in one huge block. Mark them done. End with what you did and what is next.",
+          "[Endless work — round {round}]\nGoal: {goal}\n\nContinue with the next one or two steps of the backlog. Small pieces only. Mark them done and name the next step.",
+          "[Endless work — round {round}: check]\nGoal: {goal}\n\nDo not add features now. Run and test what exists: execute it, and if it is a web page open it with test_page and click through it. Read every error, fix what is broken and add what you found to the backlog.",
+          "[Endless work — round {round}]\nGoal: {goal}\n\nContinue with the next one or two steps of the backlog, including the fixes you added. Mark them done and name the next step.",
+          "[Endless work — round {round}: improve]\nGoal: {goal}\n\nLook at the result critically, as a demanding user: what is weak, missing, confusing or ugly? Pick the most important one or two points and improve them.",
+          "[Endless work — round {round}: extend]\nGoal: {goal}\n\nThe backlog is never empty. Add at least five new useful steps (features, edge cases, polish, accessibility, tests, documentation), then do the first of them."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "recap",
+  "name": "Streszczenie rozmowy",
+  "name_en": "Conversation recap",
+  "version": "1.0.0",
+  "icon": "doc.text.magnifyingglass",
+  "author": "evilesp",
+  "description": "Komenda /summary: streszcza całą rozmowę w osobnym oknie — o czym była, co zostało zrobione, decyzje, pliki, otwarte sprawy i następne kroki.",
+  "description_en": "The /summary command: sums up the whole conversation in its own window — what it was about, what got done, decisions, files, open points and next steps.",
+  "commands": [
+    {
+      "name": "summary",
+      "icon": "doc.text.magnifyingglass",
+      "description": "Streszcza całą rozmowę w osobnym oknie",
+      "description_en": "Sums up the whole conversation in a window",
+      "report": {
+        "prompt": "You write a recap of a whole conversation between a user and an AI, for the user. Use only what is in the text; never invent. Answer with ONE JSON object and nothing else:\n{\"title\": \"short title of the conversation\", \"overview\": \"2-4 sentences: what it was about and how it ended\", \"topics\": [{\"name\": \"topic\", \"detail\": \"one sentence\"}], \"done\": [\"what the user and the AI actually did or produced\"], \"decisions\": [\"choices and facts agreed on\"], \"open\": [\"unfinished or unanswered things\"], \"next\": [\"sensible next steps\"]}\nUse an empty list when there is nothing for it. Keep every item short."
+      }
+    }
+  ]
+}

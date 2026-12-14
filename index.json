@@ -1,6 +1,22 @@
 {
  "plugins": [
   {
+   "id": "forever",
+   "name": "Praca bez końca",
+   "description": "Komenda /forever: model pracuje nad celem runda po rundzie — dzieli go na setki małych kroków, robi, sprawdza, poprawia i dokłada kolejne. Kończy /stop albo Esc.",
+   "version": "1.0.0",
+   "icon": "infinity",
+   "author": "evilesp",
+   "path": "plugins/forever",
+   "files": [
+    "plugin.json"
+   ],
+   "engine": false,
+   "cli": true,
+   "description_en": "The /forever command: the model keeps working on a goal round after round — splits it into hundreds of small steps, builds, checks, improves and adds more. /stop or Esc ends it.",
+   "name_en": "Endless work"
+  },
+  {
    "id": "home-assistant",
    "name": "Home Assistant",
    "description": "Nowe narzędzia dla AI do sterowania domem przez Home Assistant: odczyt stanów i wywoływanie usług (światła, gniazdka, sceny). Bez własnego okna.",
@@ -129,6 +145,22 @@
    "description_en": "Work and break timer (25/5) with notifications."
   },
   {
+   "id": "recap",
+   "name": "Streszczenie rozmowy",
+   "description": "Komenda /summary: streszcza całą rozmowę w osobnym oknie — o czym była, co zostało zrobione, decyzje, pliki, otwarte sprawy i następne kroki.",
+   "version": "1.0.0",
+   "icon": "doc.text.magnifyingglass",
+   "author": "evilesp",
+   "path": "plugins/recap",
+   "files": [
+    "plugin.json"
+   ],
+   "engine": false,
+   "cli": true,
+   "description_en": "The /summary command: sums up the whole conversation in its own window — what it was about, what got done, decisions, files, open points and next steps.",
+   "name_en": "Conversation recap"
+  },
+  {
    "id": "slack-bot",
    "name": "Slack bot",
    "description": "Twój model odpowiada na wiadomości prywatne w Slacku (aplikacja Slack z tokenem bota). Działa, dopóki LocalMind jest włączony.",
@@ -203,7 +235,8 @@
     "40-main",
     "41-main",
     "42-main",
-    "43-main"
+    "43-main",
+    "44-main"
    ]
   },
   {
@@ -220,7 +253,8 @@
     "40-main",
     "41-main",
     "42-main",
-    "43-main"
+    "43-main",
+    "44-main"
    ]
   },
   {
@@ -245,7 +279,8 @@
     "40-main",
     "41-main",
     "42-main",
-    "43-main"
+    "43-main",
+    "44-main"
    ]
   }
  ],
