@@ -5,8 +5,8 @@
   "version": "1.0.0",
   "icon": "infinity",
   "author": "evilesp",
-  "description": "Komenda /forever: model pracuje nad celem runda po rundzie — dzieli go na setki małych kroków, robi, sprawdza, poprawia i dokłada kolejne. Kończy /stop albo Esc.",
-  "description_en": "The /forever command: the model keeps working on a goal round after round — splits it into hundreds of small steps, builds, checks, improves and adds more. /stop or Esc ends it.",
+  "description": "Komenda /forever: model pracuje nad celem runda po rundzie i sam pisze sobie następne polecenie. Dopisane wiadomości są jego wytycznymi, a testuje tylko na życzenie. Kończy /stop albo Esc.",
+  "description_en": "The /forever command: the model keeps working on a goal round after round and writes each next task itself. Your messages guide it, and it tests only when asked. /stop or Esc ends it.",
   "commands": [
     {
       "name": "forever",
