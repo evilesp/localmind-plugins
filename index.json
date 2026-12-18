@@ -214,6 +214,187 @@
    "description_en": "Live translator: listens and translates as you go (in the terminal: line by line)."
   },
   {
+   "id": "aitools",
+   "name": "Narzędzia AI",
+   "description": "Modele 3D, tłumaczenia, analiza dokumentów i inne gotowe narzędzia AI.",
+   "version": "1.0.0",
+   "icon": "cube",
+   "author": "evilesp",
+   "path": "native/aitools",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "requires": [
+    "frameengine",
+    "soundengine"
+   ]
+  },
+  {
+   "id": "apiserver",
+   "name": "Serwer API",
+   "description": "Inne aplikacje używają Twoich modeli przez API zgodne z OpenAI i Ollama.",
+   "version": "1.0.0",
+   "icon": "server.rack",
+   "author": "evilesp",
+   "path": "native/apiserver",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "accounts",
+   "name": "Konta Claude i Codex",
+   "description": "Czat i tryb Code na koncie Claude albo Codex — bez klucza API i bez pamięci RAM.",
+   "version": "1.0.0",
+   "icon": "person.crop.circle",
+   "author": "evilesp",
+   "path": "native/accounts",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "agents",
+   "name": "Wielu agentów",
+   "description": "Agenci pracują obok czatu — po kilku naraz, z własnym panelem i ustawieniami.",
+   "version": "1.0.0",
+   "icon": "person.2",
+   "author": "evilesp",
+   "path": "native/agents",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "requires": [
+    "agentengine"
+   ]
+  },
+  {
+   "id": "artifacts",
+   "name": "Artefakty",
+   "description": "Strony, diagramy i wykresy z odpowiedzi z podglądem na żywo obok czatu.",
+   "version": "1.0.0",
+   "icon": "macwindow",
+   "author": "evilesp",
+   "path": "native/artifacts",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "audiostudio",
+   "name": "Studio dźwięku",
+   "description": "Muzyka, efekty i lektor w osobnym studiu, z edytorem i próbkami głosu.",
+   "version": "1.0.0",
+   "icon": "waveform",
+   "author": "evilesp",
+   "path": "native/audiostudio",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "requires": [
+    "soundengine"
+   ]
+  },
+  {
+   "id": "browser",
+   "name": "Przeglądarka",
+   "description": "Przeglądarka w panelu po prawej — dla Ciebie i dla AI. Blokowanie reklam, tryb anonimowy przez Tor, tłumaczenie stron.",
+   "version": "1.0.0",
+   "icon": "globe",
+   "author": "evilesp",
+   "path": "native/browser",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "clock",
+   "name": "Czas i miejsce",
+   "description": "AI zna datę, godzinę, Twoje miasto i podstawowe dane tego Maca.",
+   "version": "1.0.0",
+   "icon": "clock",
+   "author": "evilesp",
+   "path": "native/clock",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "cloud",
+   "name": "Chmura i serwery",
+   "description": "Modele przez API (OpenAI, Gemini, OpenRouter, Ollama…) i praca na serwerze LocalMind w sieci.",
+   "version": "1.0.0",
+   "icon": "cloud",
+   "author": "evilesp",
+   "path": "native/cloud",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "compare",
+   "name": "Porównywanie i benchmark",
+   "description": "Ta sama wiadomość do kilku modeli obok siebie oraz panel szybkości i jakości.",
+   "version": "1.0.0",
+   "icon": "rectangle.split.2x1",
+   "author": "evilesp",
+   "path": "native/compare",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "computer",
+   "name": "Sterowanie komputerem",
+   "description": "AI widzi ekran, klika i pisze w aplikacjach na Twoim Macu — każdy krok widać na żywo, z przyciskiem Zatrzymaj.",
+   "version": "1.0.0",
+   "icon": "display",
+   "author": "evilesp",
+   "path": "native/computer",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "requires": [
+    "computerengine"
+   ]
+  },
+  {
+   "id": "dictation",
+   "name": "Dyktowanie",
+   "description": "Mikrofon w polu czatu i dyktowanie w każdej aplikacji (przytrzymaj ⌃⌥Spację).",
+   "version": "1.0.0",
+   "icon": "mic",
+   "author": "evilesp",
+   "path": "native/dictation",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
    "id": "discord",
    "name": "Discord bot",
    "description": "Twój model odpowiada na wiadomości prywatne i wzmianki na serwerze Discord.",
@@ -237,7 +418,102 @@
     "42-main",
     "43-main",
     "44-main",
-    "45-main"
+    "45-main",
+    "51-main"
+   ]
+  },
+  {
+   "id": "eyecare",
+   "name": "Ochrona oczu",
+   "description": "Ciepłe światło, łagodniejszy kontrast i przerwy 20-20-20 przy długiej pracy.",
+   "version": "1.0.0",
+   "icon": "eye",
+   "author": "evilesp",
+   "path": "native/eyecare",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "imagegen",
+   "name": "Generowanie obrazów",
+   "description": "AI tworzy i przerabia obrazy w rozmowie; tryb „Obrazy” i polecenie /image.",
+   "version": "1.0.0",
+   "icon": "wand.and.stars",
+   "author": "evilesp",
+   "path": "native/imagegen",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "requires": [
+    "imageengine"
+   ]
+  },
+  {
+   "id": "imagestudio",
+   "name": "Studio obrazów",
+   "description": "Osobne studio: generowanie, edycja z maską, obróbka i galeria.",
+   "version": "1.0.0",
+   "icon": "photo.artframe",
+   "author": "evilesp",
+   "path": "native/imagestudio",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "requires": [
+    "imageengine"
+   ]
+  },
+  {
+   "id": "investments",
+   "name": "Inwestycje",
+   "description": "Symulator inwestycji z prawdziwymi cenami i AI, które zarządza wirtualnym portfelem.",
+   "version": "1.0.0",
+   "icon": "chart.line.uptrend.xyaxis",
+   "author": "evilesp",
+   "path": "native/investments",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "larp",
+   "name": "Panel na żywo",
+   "description": "Widowiskowy panel z prawdziwymi danymi tego Maca (/larp-panel).",
+   "version": "1.0.0",
+   "icon": "terminal",
+   "author": "evilesp",
+   "path": "native/larp",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "localbot",
+   "name": "LocalBot",
+   "description": "Osobisty agent AI na tym Macu: szuka w sieci, tworzy obrazy i dźwięk, pracuje na plikach, przypomina i ma własnych agentów.",
+   "version": "1.0.0",
+   "icon": "bolt.horizontal.circle",
+   "author": "evilesp",
+   "path": "native/localbot",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "requires": [
+    "agentengine",
+    "soundengine"
    ]
   },
   {
@@ -256,7 +532,196 @@
     "42-main",
     "43-main",
     "44-main",
-    "45-main"
+    "45-main",
+    "51-main"
+   ],
+   "requires": [
+    "soundengine"
+   ]
+  },
+  {
+   "id": "mcp",
+   "name": "Serwery MCP",
+   "description": "Narzędzia z serwerów MCP (GitHub, pliki, przeglądarka i inne) dla AI w trybie Code i agentów z konta.",
+   "version": "1.0.0",
+   "icon": "puzzlepiece.extension",
+   "author": "evilesp",
+   "path": "native/mcp",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "memory",
+   "name": "Pamięć AI",
+   "description": "AI zapamiętuje fakty o Tobie między rozmowami i pokazuje, z czego korzysta. Wszystko zostaje na tym Macu.",
+   "version": "1.0.0",
+   "icon": "brain",
+   "author": "evilesp",
+   "path": "native/memory",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "musicgen",
+   "name": "Tworzenie muzyki i głosu",
+   "description": "AI komponuje muzykę, efekty dźwiękowe i nagrania lektora w rozmowie.",
+   "version": "1.0.0",
+   "icon": "music.note",
+   "author": "evilesp",
+   "path": "native/musicgen",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "requires": [
+    "soundengine"
+   ]
+  },
+  {
+   "id": "preview",
+   "name": "Podgląd stron",
+   "description": "Odtwarza strony HTML na iPhonie, iPadzie i Macu, z konsolą i odświeżaniem po zmianach.",
+   "version": "1.0.0",
+   "icon": "play.rectangle",
+   "author": "evilesp",
+   "path": "native/preview",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "projects",
+   "name": "Projekty",
+   "description": "Instrukcje, pliki i rozmowy w jednym miejscu — AI korzysta z nich w rozmowach projektu.",
+   "version": "1.0.0",
+   "icon": "folder",
+   "author": "evilesp",
+   "path": "native/projects",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "queue",
+   "name": "Kolejka zadań",
+   "description": "Strona ze wszystkimi zadaniami AI: kolejność, pauza, wyniki.",
+   "version": "1.0.0",
+   "icon": "checklist",
+   "author": "evilesp",
+   "path": "native/queue",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "quickwindow",
+   "name": "Szybkie okno",
+   "description": "Ikona w pasku menu i globalny skrót: szybkie pytanie do AI z każdej aplikacji.",
+   "version": "1.0.0",
+   "icon": "bolt.fill",
+   "author": "evilesp",
+   "path": "native/quickwindow",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "readaloud",
+   "name": "Czytanie na głos",
+   "description": "AI czyta odpowiedzi na głos w Twoim języku.",
+   "version": "1.0.0",
+   "icon": "speaker.wave.2",
+   "author": "evilesp",
+   "path": "native/readaloud",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "remote",
+   "name": "Zdalny dostęp",
+   "description": "Strona LocalMind na sparowanym telefonie: rozmowy, muzyka, obrazy — w domu i poza nim.",
+   "version": "1.0.0",
+   "icon": "iphone",
+   "author": "evilesp",
+   "path": "native/remote",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "scheduler",
+   "name": "Zadania w czasie",
+   "description": "Przypomnienia i zadania cykliczne: AI wykonuje je sama o wybranej godzinie.",
+   "version": "1.0.0",
+   "icon": "alarm",
+   "author": "evilesp",
+   "path": "native/scheduler",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "selection",
+   "name": "Zaznaczony tekst",
+   "description": "Zaznacz tekst w dowolnej aplikacji, naciśnij skrót: popraw, przetłumacz, wyjaśnij albo skróć.",
+   "version": "1.0.0",
+   "icon": "text.cursor",
+   "author": "evilesp",
+   "path": "native/selection",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "semanticsearch",
+   "name": "Szukanie semantyczne",
+   "description": "Znajduje rozmowy i pliki po znaczeniu, nie tylko po słowach — indeks zostaje na tym Macu.",
+   "version": "1.0.0",
+   "icon": "text.magnifyingglass",
+   "author": "evilesp",
+   "path": "native/semanticsearch",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "skills",
+   "name": "Umiejętności",
+   "description": "Instrukcje krok po kroku, które AI czyta, gdy zadanie ich wymaga — wbudowane, własne i z GitHuba.",
+   "version": "1.0.0",
+   "icon": "book.closed",
+   "author": "evilesp",
+   "path": "native/skills",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
    ]
   },
   {
@@ -283,8 +748,212 @@
     "42-main",
     "43-main",
     "44-main",
-    "45-main"
+    "45-main",
+    "51-main"
    ]
+  },
+  {
+   "id": "thinking",
+   "name": "Myślenie",
+   "description": "Model może myśleć przed odpowiedzią: trzy poziomy, od krótkiego namysłu po pełną analizę z krytyką i testami.",
+   "version": "1.0.0",
+   "icon": "brain",
+   "author": "evilesp",
+   "path": "native/thinking",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "usage",
+   "name": "Zużycie i koszty",
+   "description": "Ile tokenów zużywasz i ile by to kosztowało przy wybranej stawce.",
+   "version": "1.0.0",
+   "icon": "chart.bar.xaxis",
+   "author": "evilesp",
+   "path": "native/usage",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "videogen",
+   "name": "Generowanie wideo",
+   "description": "AI tworzy krótkie filmy z opisu.",
+   "version": "1.0.0",
+   "icon": "film.stack",
+   "author": "evilesp",
+   "path": "native/videogen",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "requires": [
+    "videoengine"
+   ]
+  },
+  {
+   "id": "videoreader",
+   "name": "Czytanie filmów",
+   "description": "Dołącz film do rozmowy: model sam dobiera, na ile klatek go rozbić, i odpowiada o tym, co widać.",
+   "version": "1.0.0",
+   "icon": "film",
+   "author": "evilesp",
+   "path": "native/videoreader",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "requires": [
+    "frameengine"
+   ]
+  },
+  {
+   "id": "videostudio",
+   "name": "Studio wideo",
+   "description": "Krótkie filmy z opisu w osobnym studiu z galerią.",
+   "version": "1.0.0",
+   "icon": "film.stack",
+   "author": "evilesp",
+   "path": "native/videostudio",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "requires": [
+    "videoengine"
+   ]
+  },
+  {
+   "id": "voicebot",
+   "name": "Bot głosowy",
+   "description": "Rozmowa głosem w tle: bot odpowiada od razu po polsku, szuka w internecie i naprawdę obsługuje komputer: klika po nazwach, pisze, otwiera pliki i strony. Na ekranie jest postać (kula, robot albo kot), którą przesuwasz. Lokalny, neuronowy głos, otwieranie aplikacji jednym poleceniem. Włączasz go skrótem w każdej aplikacji.",
+   "version": "1.2.0",
+   "icon": "waveform.circle",
+   "author": "evilesp",
+   "path": "native/voicebot",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "requires": [
+    "computerengine"
+   ]
+  },
+  {
+   "id": "web",
+   "name": "Internet dla AI",
+   "description": "AI szuka w sieci, czyta strony, pokazuje zdjęcia i robi Research ze źródłami.",
+   "version": "1.0.0",
+   "icon": "globe",
+   "author": "evilesp",
+   "path": "native/web",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ]
+  },
+  {
+   "id": "agentengine",
+   "name": "Silnik agentów",
+   "description": "Wspólna część wtyczek pracujących z agentami.",
+   "version": "1.0.0",
+   "icon": "person.2",
+   "author": "evilesp",
+   "path": "native/agentengine",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "library": true
+  },
+  {
+   "id": "computerengine",
+   "name": "Silnik sterowania komputerem",
+   "description": "Wspólny silnik widzenia ekranu i klikania (potrzebują go wtyczki sterujące Makiem).",
+   "version": "1.0.0",
+   "icon": "display",
+   "author": "evilesp",
+   "path": "native/computerengine",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "library": true
+  },
+  {
+   "id": "frameengine",
+   "name": "Silnik czytania filmów",
+   "description": "Wspólny silnik wybierania i opisywania klatek (potrzebują go wtyczki czytające filmy).",
+   "version": "1.0.0",
+   "icon": "film",
+   "author": "evilesp",
+   "path": "native/frameengine",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "library": true
+  },
+  {
+   "id": "imageengine",
+   "name": "Silnik obrazów",
+   "description": "Wspólny silnik generowania obrazów (potrzebują go wtyczki obrazów i wideo).",
+   "version": "1.0.0",
+   "icon": "photo",
+   "author": "evilesp",
+   "path": "native/imageengine",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "library": true
+  },
+  {
+   "id": "soundengine",
+   "name": "Silnik dźwięku",
+   "description": "Wspólny silnik muzyki i mowy (potrzebują go wtyczki dźwięku).",
+   "version": "1.0.0",
+   "icon": "waveform",
+   "author": "evilesp",
+   "path": "native/soundengine",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "library": true
+  },
+  {
+   "id": "videoengine",
+   "name": "Silnik wideo",
+   "description": "Wspólny silnik generowania wideo (potrzebują go wtyczki wideo).",
+   "version": "1.0.0",
+   "icon": "film",
+   "author": "evilesp",
+   "path": "native/videoengine",
+   "files": [],
+   "native": true,
+   "builds": [
+    "51-main"
+   ],
+   "requires": [
+    "imageengine"
+   ],
+   "library": true
   }
  ],
  "skills": [

@@ -35,7 +35,7 @@ może też sam wysłać `{"event":"nazwa","data":…}` (trafia do `localmind.on`
 
 ## Wtyczki natywne (skompilowane)
 
-Wtyczka natywna to pakiet `.bundle` ze Swiftem, ładowany do aplikacji — dzięki temu może mieć pełny interfejs SwiftUI (tak działają LocalMusic, Telegram bot i Discord bot).
+Wtyczka natywna to pakiet `.bundle` ze Swiftem, ładowany do aplikacji — dzięki temu może mieć pełny interfejs SwiftUI (od LocalMind 1.12.0 tak działają prawie wszystkie funkcje aplikacji poza czatem, trybem Code i pobieraniem modeli; wspólne silniki instalują się same razem z wtyczką, która ich potrzebuje).
 Pakiet jest zbudowany pod **konkretne wydanie aplikacji** (numer wydania + wariant `main`/`intel`), więc leży w `native/<wydanie>-<wariant>/<id>.zip`
 (np. `native/36-main/localmusic.zip`), a `index.json` ma dla niej `"native": true` i listę `"builds"`. Aplikacja pobiera paczkę pasującą do siebie;
 po aktualizacji aplikacji do nowszego wydania wtyczka pokazuje „wymaga aktualizacji”, dopóki w repozytorium nie ma paczki dla tego wydania.
